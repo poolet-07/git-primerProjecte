@@ -8,5 +8,10 @@
 <body>
     <a href="{{route('admin.index')}}">Listado de administradores</a>
     <a href="{{route('admin.create')}}">Alta de administradores</a>
+    <form action="{{ route('logout') }}" method="POST">
+    @csrf
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</form>
 </body>
 </html>

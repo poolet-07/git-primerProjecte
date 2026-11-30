@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 use App\Models\Administrador;
-
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 
 class AdministradorController extends Controller
@@ -47,7 +47,8 @@ class AdministradorController extends Controller
      */
     public function show(string $id)
     {
-        //
+        $admin = Administrador::find($id);
+        return view('adminShow', ['admin'=>$admin]);
     }
 
     /**
@@ -72,5 +73,43 @@ class AdministradorController extends Controller
     public function destroy(string $id)
     {
         //
+    }
+
+    public function login(Request $request){
+    // 1. Validar los campos que vienen de tu vista Blade
+    $request->validate([
+        'usuario' => ['required', 'string'],
+        'password' => ['required', 'string'],
+    ]);
+
+    // 2. Buscar el administrador por su columna 'user'
+    $admin = Administrador::where('user', $request->usuario)->first();
+
+    // 3. Verificar que exista y que la contraseña coincida con el hash 'pwd'
+    if ($admin && $request->password === $admin->pwd) {
+        // Regenerar sesión por seguridad y guardar los datos del admin
+        $request->session()->regenerate();
+        $request->session()->put('admin_id', $admin->id);
+        $request->session()->put('admin_user', $admin->user);
+
+        return redirect()->route('menu');
+    }
+
+    // 4. Si falla, regresar con el error para que lo muestre tu @if ($errors->any())
+    return back()->withErrors([
+        'usuario' => 'Usuario o contraseña incorrectos.',
+    ])->onlyInput('usuario');
+    }
+
+    public function logout(Request $request){
+    // 1. Borrar los datos del administrador de la sesión
+    $request->session()->forget(['admin_id', 'admin_user']);
+
+    // 2. Invalidar la sesión actual y regenerar el token por seguridad
+    $request->session()->invalidate();
+    $request->session()->regenerateToken();
+
+    // 3. Redirigir a la pantalla de inicio de sesión
+    return redirect('/');
     }
 }
