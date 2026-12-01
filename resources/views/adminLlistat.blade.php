@@ -11,8 +11,15 @@
         <li>{{$admin->user}}</li>  
         <li>{{$admin->pwd}}</li>  
         <a href="{{route('admin.show', $admin)}}">Ver</a> 
+        <a href="{{route('admin.edit', $admin)}}">Editar</a> 
+        
 
     @endforeach
-</ul>
+    
+    </ul>
+    <form action="{{ route('logout') }}" method="POST">
+    @csrf
+        <button type="submit">Cerrar sesión</button>
+    </form>
 </body>
 </html>

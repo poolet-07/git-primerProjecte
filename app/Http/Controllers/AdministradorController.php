@@ -54,17 +54,21 @@ class AdministradorController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
-    {
-        //
+    public function edit(string $id){
+    $admin = Administrador::findOrFail($id);
+
+    return view('formAdminEdit', ['admin' => $admin]);
     }
 
     /**
      * Update the specified resource in storage.f
      */
-    public function update(Request $request, string $id)
-    {
-        //
+    public function update(Request $request, string $id){
+        $producto = Administrador::findOrFail($id);
+        $producto->user = $request->input('user');
+        $producto->pwd = $request->input('pwd');
+        $producto->save();
+        return redirect()->route('admin.index');
     }
 
     /**
