@@ -65,7 +65,6 @@ class AdministradorController extends Controller
      */
     public function update(Request $request, string $id){
         $producto = Administrador::findOrFail($id);
-        $producto->user = $request->input('user');
         $producto->pwd = $request->input('pwd');
         $producto->save();
         return redirect()->route('admin.index');
