@@ -19,7 +19,7 @@
     <form action="{{ route('login') }}" method="POST">
         @csrf
 
-        <label for="usuario">Usuario o correo:</label>
+        <label for="usuario">Usuario:</label>
         <input id="usuario" type="text" name="usuario" value="{{ old('usuario') }}" required>
 
         <label for="password">Contraseña:</label>

@@ -1,12 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Detalle del administrador</title>
 </head>
 <body>
-    <li>{{$admin->user}}</li>
-    <a href="{{route('menu')}}">Menu</a>
+    <h1>Detalle del administrador</h1>
+
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <p>ID: {{ $admin->id }}</p>
+    <p>Usuario: {{ $admin->user }}</p>
+
+    @if ($admin->created_at)
+        <p>Alta: {{ $admin->created_at->format('d/m/Y H:i') }}</p>
+    @endif
+
+    @if (! $esPropioAdmin)
+        <p><a href="{{ route('admin.edit', $admin) }}">Editar</a></p>
+
+        <form action="{{ route('admin.destroy', $admin) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este administrador?');">
+            @csrf
+            @method('DELETE')
+            <button type="submit">Eliminar</button>
+        </form>
+    @endif
+
+    @if ($esPropioAdmin)
+        <p><em>No puedes editar ni eliminar tu propio usuario.</em></p>
+    @endif
+
+    <p>
+        <a href="{{ route('admin.index') }}">Volver al listado</a> ·
+        <a href="{{ route('menu') }}">Menú</a>
+    </p>
 </body>
 </html>

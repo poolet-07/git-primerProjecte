@@ -1,17 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Menú</title>
 </head>
 <body>
-    <a href="{{route('admin.index')}}">Listado de administradores</a>
-    <a href="{{route('admin.create')}}">Alta de administradores</a>
+    <h1>Menú</h1>
+
+    @if (session('status'))
+        <p>{{ session('status') }}</p>
+    @endif
+
+    <p>
+        Sesión iniciada como <strong>{{ session('admin_user') }}</strong>
+    </p>
+
+    <ul>
+        <li><a href="{{ route('admin.index') }}">Listado de administradores</a></li>
+        <li><a href="{{ route('admin.create') }}">Alta de administradores</a></li>
+    </ul>
+
     <form action="{{ route('logout') }}" method="POST">
-    @csrf
+        @csrf
         <button type="submit">Cerrar sesión</button>
     </form>
-</form>
 </body>
 </html>

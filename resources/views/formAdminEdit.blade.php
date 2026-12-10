@@ -1,22 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FormAdminEdit</title>
+    <title>Editar administrador</title>
 </head>
 <body>
-    <form action="{{route('admin.update', $admin->id)}}" method="post">
-    @csrf
-    @method('PUT')
-    User:
-    <input type="text" name="user" value="{{$admin->user}}">
-    <br>
-    Password:
-    <input type="password" name="pwd">
+    <h1>Editar administrador</h1>
 
-    <input type="submit" value="Enviar">
-</form>
-    <a href="{{route('menu')}}">Menu2</a>    
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <p>Usuario: {{ $admin->user }}</p>
+
+    <form action="{{ route('admin.update', $admin->id) }}" method="POST">
+        @csrf
+        @method('PUT')
+
+        <label for="pwd">Nueva password:</label>
+        <input id="pwd" type="password" name="pwd" required maxlength="255">
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    <p>
+        <a href="{{ route('admin.show', $admin) }}">Volver al detalle</a> ·
+        <a href="{{ route('admin.index') }}">Listado</a>
+    </p>
 </body>
 </html>

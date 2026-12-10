@@ -1,19 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Alta de administradores</title>
 </head>
 <body>
-    <form action="{{route('admin.store')}}" method="post">
-        User:
-        <input type="text" name="user">
-        Password:
-        <input type="password" name="pwd">
-        <input type="submit" value="enviar">
+    <h1>Alta de administradores</h1>
 
+    @if ($errors->any())
+        <ul>
+            @foreach ($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <form action="{{ route('admin.store') }}" method="POST">
+        @csrf
+
+        <label for="user">Usuario:</label>
+        <input id="user" type="text" name="user" value="{{ old('user') }}" required maxlength="50">
+
+        <label for="pwd">Password:</label>
+        <input id="pwd" type="password" name="pwd" required maxlength="255">
+
+        <button type="submit">Enviar</button>
     </form>
-    
+
+    <p><a href="{{ route('admin.index') }}">Volver al listado</a></p>
 </body>
 </html>
