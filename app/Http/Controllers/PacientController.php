@@ -2,20 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Pacient;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class PacientController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(): View
     {
         $pacients = Pacient::get();
-        return view('pacientLlistat',
-        [
-            'pacients'=> $pacients
-        ]);
+
+        return view('pacientsLlistat', ['pacients' => $pacients]);
     }
 
     /**
