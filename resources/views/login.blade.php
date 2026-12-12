@@ -6,7 +6,7 @@
     <title>Document</title>
 </head>
 <body>
-    <h1>Login User</h1>
+    <h1>Iniciar sesión</h1>
 
     @if ($errors->any())
         <ul>
@@ -16,14 +16,14 @@
         </ul>
     @endif
 
-    <form action="{{ route('login') }}" method="POST">
+    <form action="{{ route('login.attempt') }}" method="POST">
         @csrf
 
-        <label for="usuario">Usuario:</label>
-        <input id="usuario" type="text" name="usuario" value="{{ old('usuario') }}" required>
+        <label for="correu">Correo:</label>
+        <input id="correu" type="email" name="correu" value="{{ old('correu') }}" required>
 
-        <label for="password">Contraseña:</label>
-        <input id="password" type="password" name="password" required>
+        <label for="pwd">Contraseña:</label>
+        <input id="pwd" type="password" name="pwd" required>
 
         <button type="submit">Entrar</button>
     </form>

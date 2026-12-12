@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menú</title>
+    <title>Admin</title>
 </head>
 <body>
-    <h1>Menú</h1>
+    <h1>Panel de Control</h1>
 
     @if (session('status'))
         <p>{{ session('status') }}</p>
     @endif
 
     <p>
-        Sesión iniciada como <strong>{{ session('admin_user') }}</strong>
+        Sesión iniciada como <strong>{{ $admin->user }}</strong>
     </p>
 
     <ul>

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Administrador;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -36,11 +37,13 @@ class AdministradorController extends Controller
     {
         $validated = $request->validate([
             'user' => ['required', 'string', 'max:50', Rule::unique('administradors', 'user')],
-            'pwd' => ['required', 'string', 'max:255'],
+            'correu' => ['required', 'email', 'max:255', Rule::unique('administradors', 'correu')],
+            'pwd' => ['required', 'string', 'min:8', 'max:255'],
         ]);
 
         Administrador::create([
             'user' => $validated['user'],
+            'correu' => $validated['correu'],
             'pwd' => Hash::make($validated['pwd']),
         ]);
 
@@ -88,7 +91,7 @@ class AdministradorController extends Controller
         }
 
         $validated = $request->validate([
-            'pwd' => ['required', 'string', 'max:255'],
+            'pwd' => ['required', 'string', 'min:8', 'max:255'],
         ]);
 
         $admin->pwd = Hash::make($validated['pwd']);
@@ -114,41 +117,8 @@ class AdministradorController extends Controller
         return redirect()->route('admin.index')->with('status', 'Administrador eliminado correctamente.');
     }
 
-    public function login(Request $request): RedirectResponse
-    {
-        $request->validate([
-            'usuario' => ['required', 'string'],
-            'password' => ['required', 'string'],
-        ]);
-
-        $admin = Administrador::where('user', $request->input('usuario'))->first();
-
-        if ($admin && Hash::check($request->input('password'), $admin->pwd)) {
-            $request->session()->regenerate();
-            $request->session()->put([
-                'admin_id' => $admin->id,
-                'admin_user' => $admin->user,
-            ]);
-
-            return redirect()->route('menu');
-        }
-
-        return back()->withErrors([
-            'usuario' => 'Usuario o contraseña incorrectos.',
-        ])->onlyInput('usuario');
-    }
-
-    public function logout(Request $request): RedirectResponse
-    {
-        $request->session()->forget(['admin_id', 'admin_user']);
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-
-        return redirect('/');
-    }
-
     private function esAdminActual(Administrador $admin): bool
     {
-        return (int) session('admin_id') === (int) $admin->id;
+        return (int) Auth::guard('admin')->id() === (int) $admin->id;
     }
 }

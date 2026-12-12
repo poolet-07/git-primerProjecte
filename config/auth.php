@@ -1,6 +1,8 @@
 <?php
 
+use App\Models\Administrador;
 use App\Models\User;
+use App\Models\Usuari;
 
 return [
 
@@ -16,7 +18,7 @@ return [
     */
 
     'defaults' => [
-        'guard' => env('AUTH_GUARD', 'web'),
+        'guard' => env('AUTH_GUARD', 'admin'),
         'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
     ],
 
@@ -42,6 +44,16 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'administradors',
+        ],
+
+        'usuari' => [
+            'driver' => 'session',
+            'provider' => 'usuaris',
+        ],
     ],
 
     /*
@@ -65,6 +77,16 @@ return [
         'users' => [
             'driver' => 'eloquent',
             'model' => env('AUTH_MODEL', User::class),
+        ],
+
+        'administradors' => [
+            'driver' => 'eloquent',
+            'model' => Administrador::class,
+        ],
+
+        'usuaris' => [
+            'driver' => 'eloquent',
+            'model' => Usuari::class,
         ],
 
         // 'users' => [
