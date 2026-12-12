@@ -1,18 +1,20 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Documentación reservada</title>
-</head>
-<body>
-    <h1>Documentación reservada</h1>
+@extends('layouts.usuari')
 
-    <p>
-        Esta documentación está reservada a los miembros del Comité de Expertos.
-        Si quieres formar parte del comité, contacta con la asociación.
-    </p>
+@section('title', 'Documentación reservada')
 
-    <p><a href="{{ route('metge.presentacions.index') }}">Volver</a></p>
-</body>
-</html>
+@section('content')
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Documentación reservada</h1>
+        </div>
+    </div>
+
+    <div class="card">
+        <p>
+            Esta documentación está reservada a los miembros del Comité de Expertos.
+            Si quieres formar parte del comité, contacta con la asociación.
+        </p>
+    </div>
+
+    <p><a href="{{ route('metge.presentacions.index') }}" class="btn btn--secondary btn--sm">Volver</a></p>
+@endsection

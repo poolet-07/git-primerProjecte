@@ -160,6 +160,48 @@ class PresentacioDocumentsTest extends TestCase
         $this->assertStringNotContainsString('contenido', $response->getContent());
     }
 
+    public function test_metge_sin_comite_no_ve_el_contenido_de_las_presentaciones(): void
+    {
+        $presentacio = $this->presentacio();
+        DocumentPre::create([
+            'pre_id' => $presentacio->pre_id,
+            'tipus' => 'acta',
+            'ruta' => 'documents_pre/1/acta.pdf',
+            'nom_original' => 'acta.pdf',
+        ]);
+
+        $usuari = $this->metge(comiteExperts: false);
+
+        $response = $this->actingAs($usuari, 'usuari')->get(route('metge.presentacions.index'));
+
+        $response->assertOk();
+        $response->assertSee('reservada a los miembros del Comité de Expertos');
+        $response->assertDontSee($presentacio->titol);
+        $response->assertDontSee($presentacio->ponent);
+        $response->assertDontSee('acta.pdf');
+    }
+
+    public function test_metge_del_comite_ve_las_presentaciones_con_el_tipo_de_cada_documento(): void
+    {
+        $presentacio = $this->presentacio();
+        DocumentPre::create([
+            'pre_id' => $presentacio->pre_id,
+            'tipus' => 'acta',
+            'ruta' => 'documents_pre/1/acta.pdf',
+            'nom_original' => 'acta.pdf',
+        ]);
+
+        $usuari = $this->metge(comiteExperts: true);
+
+        $response = $this->actingAs($usuari, 'usuari')->get(route('metge.presentacions.index'));
+
+        $response->assertOk();
+        $response->assertSee($presentacio->titol);
+        $response->assertSee($presentacio->ponent);
+        $response->assertSee('acta.pdf');
+        $response->assertSee('Acta');
+    }
+
     public function test_familia_no_puede_acceder_a_los_documentos(): void
     {
         $presentacio = $this->presentacio();
