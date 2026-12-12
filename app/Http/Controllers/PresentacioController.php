@@ -17,7 +17,7 @@ class PresentacioController extends Controller
     {
         $presentacions = Presentacio::withCount(['documents_pre', 'fotos_pre'])->orderByDesc('data')->get();
 
-        return view('adminPresentacionsLlistat', ['presentacions' => $presentacions]);
+        return view('admin.presentacions.index', ['presentacions' => $presentacions]);
     }
 
     /**
@@ -27,7 +27,7 @@ class PresentacioController extends Controller
     {
         $presentacions = Presentacio::with(['documents_pre', 'fotos_pre'])->orderByDesc('data')->get();
 
-        return view('metgePresentacionsLlistat', [
+        return view('metge.presentacions.index', [
             'presentacions' => $presentacions,
             'potVeureDocumentacio' => $this->potVeureDocumentacio(),
         ]);
@@ -38,7 +38,7 @@ class PresentacioController extends Controller
      */
     public function create(): View
     {
-        return view('formPresentacio');
+        return view('admin.presentacions.create');
     }
 
     /**
@@ -62,7 +62,7 @@ class PresentacioController extends Controller
      */
     public function show(Presentacio $presentacio): View
     {
-        return view('adminPresentacioShow', [
+        return view('admin.presentacions.show', [
             'presentacio' => $presentacio->load(['documents_pre', 'fotos_pre']),
         ]);
     }
@@ -72,7 +72,7 @@ class PresentacioController extends Controller
      */
     public function edit(Presentacio $presentacio): View
     {
-        return view('formPresentacioEdit', ['presentacio' => $presentacio]);
+        return view('admin.presentacions.edit', ['presentacio' => $presentacio]);
     }
 
     /**

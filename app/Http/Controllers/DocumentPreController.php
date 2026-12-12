@@ -55,7 +55,7 @@ class DocumentPreController extends Controller
     {
         if (! $this->potVeureDocumentacio()) {
             if ($this->esMetgeSenseComite()) {
-                return view('documentacioReservada');
+                return view('metge.presentacions.reservada');
             }
 
             abort(403);

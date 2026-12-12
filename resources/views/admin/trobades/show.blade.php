@@ -3,37 +3,44 @@
 @section('title', $trobada->ciutat)
 
 @section('content')
-    <h1>Trobada a {{ $trobada->ciutat }}</h1>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Trobada a {{ $trobada->ciutat }}</h1>
+            <p class="page-subtitle">{{ $trobada->data->format('d/m/Y') }} — {{ $trobada->hora }}</p>
+        </div>
+        <div class="form-actions">
+            <a href="{{ route('admin.trobades.edit', $trobada) }}" class="btn btn--secondary">Editar trobada</a>
+            <a href="{{ route('admin.trobades.index') }}" class="btn btn--secondary">Volver al listado</a>
+        </div>
+    </div>
 
-    <p>Fecha: {{ $trobada->data->format('d/m/Y') }} — {{ $trobada->hora }}</p>
     <p>{{ $trobada->descripcio }}</p>
-    <p><a href="{{ route('trobades.pdf.download', $trobada) }}" target="_blank">PDF informativo</a></p>
+    <p><a href="{{ route('trobades.pdf.download', $trobada) }}" target="_blank" class="btn btn--secondary btn--sm">PDF informativo</a></p>
 
     <h2>Fotos</h2>
-    <ul>
+    <div class="gallery">
         @foreach ($trobada->fotos as $foto)
-            <li>
-                <img src="{{ route('fotos.download', $foto) }}" alt="Foto de la trobada" width="150">
-                <form action="{{ route('admin.fotos.destroy', $foto) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar esta foto?');">
+            <div>
+                <img src="{{ route('fotos.download', $foto) }}" alt="Foto de la trobada">
+                <form action="{{ route('admin.fotos.destroy', $foto) }}" method="POST" onsubmit="return confirm(@js('¿Eliminar esta foto?'))">
                     @csrf
                     @method('DELETE')
-                    <button type="submit">Eliminar</button>
+                    <button type="submit" class="btn btn--sm btn--danger">Eliminar</button>
                 </form>
-            </li>
+            </div>
         @endforeach
-    </ul>
+    </div>
 
-    <form action="{{ route('admin.trobades.fotos.store', $trobada) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.trobades.fotos.store', $trobada) }}" method="POST" enctype="multipart/form-data" class="form">
         @csrf
 
-        <label for="fitxer">Foto:</label>
-        <input id="fitxer" type="file" name="fitxer" accept="image/*" required>
+        <div class="field">
+            <label for="fitxer">Foto:</label>
+            <input id="fitxer" type="file" name="fitxer" accept="image/*" required>
+        </div>
 
-        <button type="submit">Subir foto</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Subir foto</button>
+        </div>
     </form>
-
-    <p>
-        <a href="{{ route('admin.trobades.edit', $trobada) }}">Editar trobada</a> ·
-        <a href="{{ route('admin.trobades.index') }}">Volver al listado</a>
-    </p>
 @endsection

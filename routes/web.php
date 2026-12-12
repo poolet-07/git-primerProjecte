@@ -10,13 +10,14 @@ use App\Http\Controllers\MetgeController;
 use App\Http\Controllers\PacientController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PresentacioController;
+use App\Http\Controllers\PublicacioController;
 use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\TrobadaController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('login');
+    return view('auth.login');
 })->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
@@ -29,7 +30,7 @@ Route::post('reset-password', [PasswordResetController::class, 'restablecer'])->
 
 Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', function () {
-        return view('menu');
+        return view('admin.menu');
     })->name('menu');
 
     Route::resource('pacients', PacientController::class)
@@ -57,6 +58,11 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
     Route::delete('fotos/{foto}', [FotoController::class, 'destroy'])->name('fotos.destroy');
 
     Route::resource('solicituds', SolicitudController::class)->only(['index', 'update']);
+
+    Route::resource('publicacions', PublicacioController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+        ->parameters(['publicacions' => 'publicacio']);
+    Route::post('publicacions-enviar', [PublicacioController::class, 'enviar'])->name('publicacions.enviar');
 });
 
 // Descarga de documentos y fotos de presentaciones: admin o médico (aquí se
@@ -75,18 +81,20 @@ Route::middleware('auth:admin,usuari')->group(function () {
 
 Route::middleware(['auth:usuari', 'rol:metge'])->group(function () {
     Route::get('/metge', function () {
-        return view('metgeMenu', ['usuari' => Auth::guard('usuari')->user()]);
+        return view('metge.menu', ['usuari' => Auth::guard('usuari')->user()]);
     })->name('metge.menu');
 
     Route::get('/metge/presentacions', [PresentacioController::class, 'llistatMetge'])->name('metge.presentacions.index');
+
+    Route::get('/metge/publicacions', [PublicacioController::class, 'indexMetge'])->name('metge.publicacions.index');
 });
 
-Route::middleware(['auth:usuari', 'rol:familia'])->group(function () {
-    Route::get('/familia', function () {
-        return view('familiaMenu', ['usuari' => Auth::guard('usuari')->user()]);
-    })->name('familia.menu');
+Route::middleware(['auth:usuari', 'rol:familia'])->prefix('familia')->name('familia.')->group(function () {
+    Route::get('/', function () {
+        return view('familia.menu', ['usuari' => Auth::guard('usuari')->user()]);
+    })->name('menu');
 
-    Route::get('/familia', function () {
-        return view('familiaMenu', ['usuari' => Auth::guard('usuari')->user()]);
-    })->name('familia.menu');
+    Route::get('solicituds', [SolicitudController::class, 'indexFamilia'])->name('solicituds.index');
+    Route::get('solicituds/create', [SolicitudController::class, 'createFamilia'])->name('solicituds.create');
+    Route::post('solicituds', [SolicitudController::class, 'storeFamilia'])->name('solicituds.store');
 });

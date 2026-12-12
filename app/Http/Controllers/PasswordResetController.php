@@ -15,7 +15,7 @@ class PasswordResetController extends Controller
      */
     public function mostrarFormularioSolicitud(): View
     {
-        return view('forgotPassword');
+        return view('auth.forgot-password');
     }
 
     /**
@@ -46,7 +46,7 @@ class PasswordResetController extends Controller
      */
     public function mostrarFormularioReset(Request $request, string $token): View
     {
-        return view('resetPassword', [
+        return view('auth.reset-password', [
             'token' => $token,
             'correu' => $request->query('email', ''),
         ]);

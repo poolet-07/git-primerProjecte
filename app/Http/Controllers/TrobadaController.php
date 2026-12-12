@@ -18,7 +18,7 @@ class TrobadaController extends Controller
     {
         $trobades = Trobada::withCount('fotos')->orderByDesc('data')->get();
 
-        return view('adminTrobadesLlistat', ['trobades' => $trobades]);
+        return view('admin.trobades.index', ['trobades' => $trobades]);
     }
 
     /**
@@ -26,7 +26,7 @@ class TrobadaController extends Controller
      */
     public function create(): View
     {
-        return view('formTrobada');
+        return view('admin.trobades.create');
     }
 
     /**
@@ -62,7 +62,7 @@ class TrobadaController extends Controller
      */
     public function show(Trobada $trobada): View
     {
-        return view('adminTrobadaShow', ['trobada' => $trobada->load('fotos')]);
+        return view('admin.trobades.show', ['trobada' => $trobada->load('fotos')]);
     }
 
     /**
@@ -70,7 +70,7 @@ class TrobadaController extends Controller
      */
     public function edit(Trobada $trobada): View
     {
-        return view('formTrobadaEdit', ['trobada' => $trobada]);
+        return view('admin.trobades.edit', ['trobada' => $trobada]);
     }
 
     /**

@@ -20,7 +20,7 @@ class FamiliaController extends Controller
     {
         $families = Familia::with('usuari')->get();
 
-        return view('adminFamiliesLlistat', ['families' => $families]);
+        return view('admin.families.index', ['families' => $families]);
     }
 
     /**
@@ -28,7 +28,7 @@ class FamiliaController extends Controller
      */
     public function create(): View
     {
-        return view('formFamilia');
+        return view('admin.families.create');
     }
 
     /**
@@ -68,7 +68,7 @@ class FamiliaController extends Controller
      */
     public function edit(Familia $familia): View
     {
-        return view('formFamiliaEdit', ['familia' => $familia->load('usuari')]);
+        return view('admin.families.edit', ['familia' => $familia->load('usuari')]);
     }
 
     /**

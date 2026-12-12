@@ -3,67 +3,95 @@
 @section('title', $presentacio->titol)
 
 @section('content')
-    <h1>{{ $presentacio->titol }}</h1>
-
-    <p>Ponente: {{ $presentacio->ponent }}</p>
-    <p>Fecha: {{ $presentacio->data->format('d/m/Y') }}</p>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">{{ $presentacio->titol }}</h1>
+            <p class="page-subtitle">{{ $presentacio->ponent }} · {{ $presentacio->data->format('d/m/Y') }}</p>
+        </div>
+        <div class="form-actions">
+            <a href="{{ route('admin.presentacions.edit', $presentacio) }}" class="btn btn--secondary">Editar presentación</a>
+            <a href="{{ route('admin.presentacions.index') }}" class="btn btn--secondary">Volver al listado</a>
+        </div>
+    </div>
 
     <h2>Documentos</h2>
-    <ul>
-        @foreach ($presentacio->documents_pre as $document)
-            <li>
-                <a href="{{ route('documents-pre.download', $document) }}">{{ $document->nom_original }}</a>
-                ({{ $document->tipus }})
-                <form action="{{ route('admin.documents-pre.destroy', $document) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar este documento?');">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit">Eliminar</button>
-                </form>
-            </li>
-        @endforeach
-    </ul>
+    <div class="table-wrap">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Documento</th>
+                    <th>Tipo</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($presentacio->documents_pre as $document)
+                    <tr>
+                        <td><a href="{{ route('documents-pre.download', $document) }}">{{ $document->nom_original }}</a></td>
+                        <td>{{ $document->tipus }}</td>
+                        <td class="table__actions">
+                            <form action="{{ route('admin.documents-pre.destroy', $document) }}" method="POST" onsubmit="return confirm(@js('¿Eliminar este documento?'))">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn--sm btn--danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="3" class="table__empty">Todavía no hay ningún documento.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 
-    <form action="{{ route('admin.presentacions.documents.store', $presentacio) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.presentacions.documents.store', $presentacio) }}" method="POST" enctype="multipart/form-data" class="form">
         @csrf
 
-        <label for="tipus">Tipo:</label>
-        <select id="tipus" name="tipus" required>
-            <option value="presentacio">Presentación</option>
-            <option value="acta">Acta</option>
-            <option value="ordre_del_dia">Orden del día</option>
-        </select>
+        <div class="field">
+            <label for="tipus">Tipo:</label>
+            <select id="tipus" name="tipus" required>
+                <option value="presentacio">Presentación</option>
+                <option value="acta">Acta</option>
+                <option value="ordre_del_dia">Orden del día</option>
+            </select>
+        </div>
 
-        <label for="fitxer">Archivo:</label>
-        <input id="fitxer" type="file" name="fitxer" required>
+        <div class="field">
+            <label for="fitxer">Archivo:</label>
+            <input id="fitxer" type="file" name="fitxer" required>
+        </div>
 
-        <button type="submit">Subir documento</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Subir documento</button>
+        </div>
     </form>
 
     <h2>Fotos</h2>
-    <ul>
+    <div class="gallery">
         @foreach ($presentacio->fotos_pre as $foto)
-            <li>
-                <a href="{{ route('fotos-pre.download', $foto) }}">Foto #{{ $foto->foto_id }}</a>
-                <form action="{{ route('admin.fotos-pre.destroy', $foto) }}" method="POST" style="display: inline;" onsubmit="return confirm('¿Eliminar esta foto?');">
+            <div>
+                <img src="{{ route('fotos-pre.download', $foto) }}" alt="Foto de la presentación">
+                <form action="{{ route('admin.fotos-pre.destroy', $foto) }}" method="POST" onsubmit="return confirm(@js('¿Eliminar esta foto?'))">
                     @csrf
                     @method('DELETE')
-                    <button type="submit">Eliminar</button>
+                    <button type="submit" class="btn btn--sm btn--danger">Eliminar</button>
                 </form>
-            </li>
+            </div>
         @endforeach
-    </ul>
+    </div>
 
-    <form action="{{ route('admin.presentacions.fotos.store', $presentacio) }}" method="POST" enctype="multipart/form-data">
+    <form action="{{ route('admin.presentacions.fotos.store', $presentacio) }}" method="POST" enctype="multipart/form-data" class="form">
         @csrf
 
-        <label for="fitxer_foto">Foto:</label>
-        <input id="fitxer_foto" type="file" name="fitxer" accept="image/*" required>
+        <div class="field">
+            <label for="fitxer_foto">Foto:</label>
+            <input id="fitxer_foto" type="file" name="fitxer" accept="image/*" required>
+        </div>
 
-        <button type="submit">Subir foto</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Subir foto</button>
+        </div>
     </form>
-
-    <p>
-        <a href="{{ route('admin.presentacions.edit', $presentacio) }}">Editar presentación</a> ·
-        <a href="{{ route('admin.presentacions.index') }}">Volver al listado</a>
-    </p>
 @endsection

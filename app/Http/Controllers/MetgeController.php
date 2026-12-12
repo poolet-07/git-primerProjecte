@@ -20,7 +20,7 @@ class MetgeController extends Controller
     {
         $metges = Metge::with('usuari')->get();
 
-        return view('adminMetgesLlistat', ['metges' => $metges]);
+        return view('admin.metges.index', ['metges' => $metges]);
     }
 
     /**
@@ -28,7 +28,7 @@ class MetgeController extends Controller
      */
     public function create(): View
     {
-        return view('formMetge');
+        return view('admin.metges.create');
     }
 
     /**
@@ -70,7 +70,7 @@ class MetgeController extends Controller
      */
     public function edit(Metge $metge): View
     {
-        return view('formMetgeEdit', ['metge' => $metge->load('usuari')]);
+        return view('admin.metges.edit', ['metge' => $metge->load('usuari')]);
     }
 
     /**

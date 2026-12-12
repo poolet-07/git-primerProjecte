@@ -3,22 +3,42 @@
 @section('title', 'Nueva presentación')
 
 @section('content')
-    <h1>Nueva presentación</h1>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Nueva presentación</h1>
+        </div>
+    </div>
 
-    <form action="{{ route('admin.presentacions.store') }}" method="POST">
+    <form action="{{ route('admin.presentacions.store') }}" method="POST" class="form">
         @csrf
 
-        <label for="titol">Título:</label>
-        <input id="titol" type="text" name="titol" value="{{ old('titol') }}" required maxlength="255">
+        <div class="field">
+            <label for="titol">Título:</label>
+            <input id="titol" type="text" name="titol" value="{{ old('titol') }}" required maxlength="255">
+            @error('titol')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        <label for="ponent">Ponente:</label>
-        <input id="ponent" type="text" name="ponent" value="{{ old('ponent') }}" required maxlength="100">
+        <div class="field">
+            <label for="ponent">Ponente:</label>
+            <input id="ponent" type="text" name="ponent" value="{{ old('ponent') }}" required maxlength="100">
+            @error('ponent')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        <label for="data">Fecha:</label>
-        <input id="data" type="date" name="data" value="{{ old('data') }}" required>
+        <div class="field">
+            <label for="data">Fecha:</label>
+            <input id="data" type="date" name="data" value="{{ old('data') }}" required>
+            @error('data')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        <button type="submit">Enviar</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Enviar</button>
+            <a href="{{ route('admin.presentacions.index') }}" class="btn btn--secondary">Cancelar</a>
+        </div>
     </form>
-
-    <p><a href="{{ route('admin.presentacions.index') }}">Volver al listado</a></p>
 @endsection

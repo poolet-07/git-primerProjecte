@@ -126,6 +126,23 @@ class PacientControllerTest extends TestCase
         $this->assertDatabaseMissing('pacients', ['pac_id' => $pacient->pac_id]);
     }
 
+    public function test_el_listado_escapa_correctamente_un_nombre_con_apostrofo(): void
+    {
+        $familia = $this->familia();
+
+        Pacient::create([
+            'fam_id' => $familia->user_id,
+            'nom' => "Jordi d'Alòs",
+            'data_naix' => '2015-06-10',
+        ]);
+
+        $response = $this->actingAs($this->admin(), 'admin')->get(route('admin.pacients.index'));
+
+        $response->assertOk();
+        $response->assertSee("Jordi d'Alòs");
+        $response->assertSee("Jordi d\\u0027Al\u{00F2}s", false);
+    }
+
     public function test_invitado_no_puede_gestionar_pacientes(): void
     {
         $response = $this->get(route('admin.pacients.index'));

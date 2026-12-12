@@ -19,7 +19,7 @@ class AdministradorController extends Controller
     {
         $admins = Administrador::query()->orderBy('id')->get();
 
-        return view('adminLlistat', ['admins' => $admins]);
+        return view('admin.administradors.index', ['admins' => $admins]);
     }
 
     /**
@@ -27,7 +27,7 @@ class AdministradorController extends Controller
      */
     public function create(): View
     {
-        return view('formAdmin');
+        return view('admin.administradors.create');
     }
 
     /**
@@ -57,7 +57,7 @@ class AdministradorController extends Controller
     {
         $admin = Administrador::findOrFail($id);
 
-        return view('adminShow', [
+        return view('admin.administradors.show', [
             'admin' => $admin,
             'esPropioAdmin' => $this->esAdminActual($admin),
         ]);
@@ -75,7 +75,7 @@ class AdministradorController extends Controller
                 ->withErrors(['admin' => 'No puedes editar tu propio usuario.']);
         }
 
-        return view('formAdminEdit', ['admin' => $admin]);
+        return view('admin.administradors.edit', ['admin' => $admin]);
     }
 
     /**

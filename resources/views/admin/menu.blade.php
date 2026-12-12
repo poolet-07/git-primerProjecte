@@ -3,5 +3,9 @@
 @section('title', 'Admin')
 
 @section('content')
-    <h1>Panel de Control</h1>
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Panel de control</h1>
+        </div>
+    </div>
 @endsection

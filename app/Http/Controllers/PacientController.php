@@ -18,7 +18,7 @@ class PacientController extends Controller
     {
         $pacients = Pacient::with('familia.usuari')->get();
 
-        return view('pacientsLlistat', ['pacients' => $pacients]);
+        return view('admin.pacients.index', ['pacients' => $pacients]);
     }
 
     /**
@@ -26,7 +26,7 @@ class PacientController extends Controller
      */
     public function create(): View
     {
-        return view('formPacient', ['families' => $this->families()]);
+        return view('admin.pacients.create', ['families' => $this->families()]);
     }
 
     /**
@@ -46,7 +46,7 @@ class PacientController extends Controller
      */
     public function edit(Pacient $pacient): View
     {
-        return view('formPacientEdit', [
+        return view('admin.pacients.edit', [
             'pacient' => $pacient,
             'families' => $this->families(),
         ]);
