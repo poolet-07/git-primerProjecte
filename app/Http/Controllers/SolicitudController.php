@@ -2,63 +2,82 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Servei;
+use App\Models\Solicitud;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
 
 class SolicitudController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Listado de todas las solicitudes, para el admin.
      */
-    public function index()
+    public function index(): View
     {
-        //
+        $solicituds = Solicitud::with(['servei', 'familia.usuari'])->get();
+
+        return view('admin.solicituds.index', ['solicituds' => $solicituds]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Cambio de estado de una solicitud, para el admin.
      */
-    public function create()
+    public function update(Request $request, Solicitud $solicitud): RedirectResponse
     {
-        //
+        $validated = $request->validate([
+            'estat' => ['required', 'in:pendent,tramitada,tancada'],
+        ]);
+
+        $solicitud->update($validated);
+
+        return redirect()->route('admin.solicituds.index')->with('status', 'Solicitud actualizada correctamente.');
     }
 
     /**
-     * Store a newly created resource in storage.
+     * Listado de las solicitudes de la familia con sesión iniciada.
      */
-    public function store(Request $request)
+    public function indexFamilia(): View
     {
-        //
+        $solicituds = Solicitud::with('servei')
+            ->where('fam_id', Auth::guard('usuari')->id())
+            ->get();
+
+        return view('familia.solicituds.index', ['solicituds' => $solicituds]);
     }
 
     /**
-     * Display the specified resource.
+     * Formulario de alta de una solicitud, para la familia.
      */
-    public function show(string $id)
+    public function createFamilia(): View
     {
-        //
+        return view('familia.solicituds.create', ['serveis' => $this->serveis()]);
     }
 
     /**
-     * Show the form for editing the specified resource.
+     * Alta de una solicitud de la familia con sesión iniciada.
      */
-    public function edit(string $id)
+    public function storeFamilia(Request $request): RedirectResponse
     {
-        //
+        $validated = $request->validate([
+            'servei_id' => ['required', 'exists:serveis,servei_id'],
+            'observacions' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        Solicitud::create([
+            'fam_id' => Auth::guard('usuari')->id(),
+            'servei_id' => $validated['servei_id'],
+            'observacions' => $validated['observacions'] ?? null,
+            'estat' => 'pendent',
+        ]);
+
+        return redirect()->route('familia.solicituds.index')->with('status', 'Solicitud enviada correctamente.');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    private function serveis(): Collection
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return Servei::all();
     }
 }
