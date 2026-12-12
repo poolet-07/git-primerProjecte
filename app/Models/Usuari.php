@@ -4,9 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
 
 class Usuari extends Authenticatable
 {
+    use Notifiable;
+
     protected $table = 'usuaris';
 
     protected $fillable = ['nom', 'correu', 'pwd', 'telefon', 'rol', 'actiu'];
@@ -43,5 +46,15 @@ class Usuari extends Authenticatable
     public function getRememberTokenName(): string
     {
         return '';
+    }
+
+    public function getEmailForPasswordReset(): string
+    {
+        return $this->correu;
+    }
+
+    public function routeNotificationForMail(): string
+    {
+        return $this->correu;
     }
 }
