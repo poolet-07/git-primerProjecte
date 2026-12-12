@@ -90,5 +90,16 @@
                 fila.style.display = coincideEstat && coincideFamilia ? '' : 'none';
             });
         }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const parametros = new URLSearchParams(window.location.search);
+            const estat = parametros.get('estat');
+
+            if (estat) {
+                document.getElementById('filtre_estat').value = estat;
+            }
+
+            filtrarSolicituds();
+        });
     </script>
 @endsection

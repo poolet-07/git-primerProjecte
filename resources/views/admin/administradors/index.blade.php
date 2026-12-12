@@ -13,7 +13,7 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>ID</th>
+                    <th>Correo</th>
                     <th>Usuario</th>
                     <th>Acciones</th>
                 </tr>
@@ -22,7 +22,7 @@
             @forelse ($admins as $admin)
                 @php($esPropio = (int) auth('admin')->id() === (int) $admin->id)
                 <tr>
-                    <td>{{ $admin->id }}</td>
+                    <td>{{ $admin->correu }}</td>
                     <td>{{ $admin->user }}</td>
                     <td class="table__actions">
                         <a href="{{ route('admin.administradors.show', $admin) }}" class="btn btn--sm btn--secondary">Ver</a>

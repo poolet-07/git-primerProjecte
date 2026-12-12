@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdministradorController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DocumentPreController;
@@ -29,9 +30,7 @@ Route::get('reset-password/{token}', [PasswordResetController::class, 'mostrarFo
 Route::post('reset-password', [PasswordResetController::class, 'restablecer'])->name('password.update');
 
 Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/', function () {
-        return view('admin.menu');
-    })->name('menu');
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('menu');
 
     Route::resource('pacients', PacientController::class)
         ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);

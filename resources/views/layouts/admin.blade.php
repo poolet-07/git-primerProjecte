@@ -28,6 +28,10 @@
     <div class="app-shell">
         <nav class="app-nav">
             <ul class="app-nav__list">
+                <li>
+                    <a href="{{ route('admin.menu') }}" class="app-nav__link" @if (request()->routeIs('admin.menu')) aria-current="page" @endif>Inicio</a>
+                </li>
+
                 <li class="app-nav__group">Personas</li>
                 <li>
                     <a href="{{ route('admin.administradors.index') }}" class="app-nav__link" @if (request()->routeIs('admin.administradors.*')) aria-current="page" @endif>Administradores</a>
