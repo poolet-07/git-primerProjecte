@@ -20,8 +20,6 @@
         </ul>
     @endif
 
-    <p><a href="{{ route('admin.create') }}">Alta de administradores</a></p>
-
     <table>
         <thead>
             <tr>
