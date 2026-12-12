@@ -18,7 +18,7 @@
 
     <p>Usuario: {{ $admin->user }}</p>
 
-    <form action="{{ route('admin.update', $admin->id) }}" method="POST">
+    <form action="{{ route('admin.administradors.update', $admin->id) }}" method="POST">
         @csrf
         @method('PUT')
 
@@ -29,8 +29,8 @@
     </form>
 
     <p>
-        <a href="{{ route('admin.show', $admin) }}">Volver al detalle</a> ·
-        <a href="{{ route('admin.index') }}">Listado</a>
+        <a href="{{ route('admin.administradors.show', $admin) }}">Volver al detalle</a> ·
+        <a href="{{ route('admin.administradors.index') }}">Listado</a>
     </p>
 </body>
 </html>

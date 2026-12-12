@@ -17,8 +17,12 @@
     </p>
 
     <ul>
-        <li><a href="{{ route('admin.index') }}">Listado de administradores</a></li>
-        <li><a href="{{ route('admin.create') }}">Alta de administradores</a></li>
+        <li><a href="{{ route('admin.administradors.index') }}">Listado de administradores</a></li>
+        <li><a href="{{ route('admin.administradors.create') }}">Alta de administradores</a></li>
+        <li><a href="{{ route('admin.metges.index') }}">Listado de médicos</a></li>
+        <li><a href="{{ route('admin.metges.create') }}">Alta de médicos</a></li>
+        <li><a href="{{ route('admin.families.index') }}">Listado de familias</a></li>
+        <li><a href="{{ route('admin.families.create') }}">Alta de familias</a></li>
     </ul>
 
     <form action="{{ route('logout') }}" method="POST">

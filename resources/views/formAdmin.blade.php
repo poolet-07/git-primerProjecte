@@ -16,7 +16,7 @@
         </ul>
     @endif
 
-    <form action="{{ route('admin.store') }}" method="POST">
+    <form action="{{ route('admin.administradors.store') }}" method="POST">
         @csrf
 
         <label for="user">Usuario:</label>

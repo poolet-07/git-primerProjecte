@@ -24,9 +24,9 @@
     @endif
 
     @if (! $esPropioAdmin)
-        <p><a href="{{ route('admin.edit', $admin) }}">Editar</a></p>
+        <p><a href="{{ route('admin.administradors.edit', $admin) }}">Editar</a></p>
 
-        <form action="{{ route('admin.destroy', $admin) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este administrador?');">
+        <form action="{{ route('admin.administradors.destroy', $admin) }}" method="POST" onsubmit="return confirm('¿Seguro que deseas eliminar este administrador?');">
             @csrf
             @method('DELETE')
             <button type="submit">Eliminar</button>
@@ -38,7 +38,7 @@
     @endif
 
     <p>
-        <a href="{{ route('admin.index') }}">Volver al listado</a> ·
+        <a href="{{ route('admin.administradors.index') }}">Volver al listado</a> ·
         <a href="{{ route('menu') }}">Menú</a>
     </p>
 </body>
