@@ -39,7 +39,7 @@
 
     <p>
         <a href="{{ route('admin.administradors.index') }}">Volver al listado</a> ·
-        <a href="{{ route('menu') }}">Menú</a>
+        <a href="{{ route('admin.menu') }}">Menú</a>
     </p>
 </body>
 </html>

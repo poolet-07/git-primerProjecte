@@ -26,7 +26,7 @@ class AuthControllerTest extends TestCase
             'pwd' => 'secret123',
         ]);
 
-        $response->assertRedirect(route('menu'));
+        $response->assertRedirect(route('admin.menu'));
         $this->assertTrue(Auth::guard('admin')->check());
         $this->assertSame($admin->id, Auth::guard('admin')->id());
     }

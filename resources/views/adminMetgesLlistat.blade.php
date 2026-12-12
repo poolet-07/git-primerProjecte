@@ -47,7 +47,7 @@
 
     <p>
         <a href="{{ route('admin.metges.create') }}">Alta de médicos</a> ·
-        <a href="{{ route('menu') }}">Menú</a>
+        <a href="{{ route('admin.menu') }}">Menú</a>
     </p>
 </body>
 </html>

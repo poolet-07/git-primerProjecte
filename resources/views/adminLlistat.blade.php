@@ -50,7 +50,7 @@
         </tbody>
     </table>
 
-    <p><a href="{{ route('menu') }}">Menú</a></p>
+    <p><a href="{{ route('admin.menu') }}">Menú</a></p>
 
     <form action="{{ route('logout') }}" method="POST">
         @csrf

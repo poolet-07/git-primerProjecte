@@ -45,7 +45,7 @@
 
     <p>
         <a href="{{ route('admin.families.create') }}">Alta de familias</a> ·
-        <a href="{{ route('menu') }}">Menú</a>
+        <a href="{{ route('admin.menu') }}">Menú</a>
     </p>
 </body>
 </html>

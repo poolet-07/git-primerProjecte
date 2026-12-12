@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // No "serve": este disco es privado (documentos y fotos de presentaciones).
+            // Laravel registraría /storage/{path} sin control de acceso si "serve" fuera true.
             'throw' => false,
             'report' => false,
         ],

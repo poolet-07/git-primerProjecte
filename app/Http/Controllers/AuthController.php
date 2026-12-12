@@ -25,7 +25,7 @@ class AuthController extends Controller
         if (Auth::guard('admin')->attempt($credentials)) {
             $request->session()->regenerate();
 
-            return redirect()->route('menu');
+            return redirect()->route('admin.menu');
         }
 
         $usuariGuard = Auth::guard('usuari');

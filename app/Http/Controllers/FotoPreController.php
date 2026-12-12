@@ -2,63 +2,61 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FotoPre;
+use App\Models\Presentacio;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class FotoPreController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
+    public function store(Request $request, Presentacio $presentacio): RedirectResponse
     {
-        //
-    }
+        $validated = $request->validate([
+            'fitxer' => ['required', 'image', 'max:20480'],
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+        $ruta = $validated['fitxer']->store("fotos_pre/{$presentacio->pre_id}", 'local');
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+        FotoPre::create([
+            'pre_id' => $presentacio->pre_id,
+            'ruta' => $ruta,
+        ]);
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto subida correctamente.');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(FotoPre $fotoPre): RedirectResponse
     {
-        //
+        $presentacio = $fotoPre->presentacio;
+
+        Storage::disk('local')->delete($fotoPre->ruta);
+        $fotoPre->delete();
+
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto eliminada correctamente.');
+    }
+
+    /**
+     * Download the specified resource, si el usuario tiene permiso.
+     */
+    public function download(FotoPre $fotoPre): View|StreamedResponse
+    {
+        if (! $this->potVeureDocumentacio()) {
+            if ($this->esMetgeSenseComite()) {
+                return view('documentacioReservada');
+            }
+
+            abort(403);
+        }
+
+        return Storage::disk('local')->download($fotoPre->ruta);
     }
 }

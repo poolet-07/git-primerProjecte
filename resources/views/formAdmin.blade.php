@@ -31,6 +31,6 @@
         <button type="submit">Enviar</button>
     </form>
 
-    <p><a href="{{ route('menu') }}">Volver al menu</a></p>
+    <p><a href="{{ route('admin.menu') }}">Volver al menu</a></p>
 </body>
 </html>

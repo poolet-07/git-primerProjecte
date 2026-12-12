@@ -23,6 +23,7 @@
         <li><a href="{{ route('admin.metges.create') }}">Alta de médicos</a></li>
         <li><a href="{{ route('admin.families.index') }}">Listado de familias</a></li>
         <li><a href="{{ route('admin.families.create') }}">Alta de familias</a></li>
+        <li><a href="{{ route('admin.presentacions.index') }}">Presentaciones</a></li>
     </ul>
 
     <form action="{{ route('logout') }}" method="POST">
