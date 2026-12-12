@@ -5,16 +5,17 @@ use App\Http\Controllers\AdministradorController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DocumentPreController;
 use App\Http\Controllers\FamiliaController;
+use App\Http\Controllers\FamiliaDashboardController;
 use App\Http\Controllers\FotoController;
 use App\Http\Controllers\FotoPreController;
 use App\Http\Controllers\MetgeController;
+use App\Http\Controllers\MetgeDashboardController;
 use App\Http\Controllers\PacientController;
 use App\Http\Controllers\PasswordResetController;
 use App\Http\Controllers\PresentacioController;
 use App\Http\Controllers\PublicacioController;
 use App\Http\Controllers\SolicitudController;
 use App\Http\Controllers\TrobadaController;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -79,9 +80,7 @@ Route::middleware('auth:admin,usuari')->group(function () {
 });
 
 Route::middleware(['auth:usuari', 'rol:metge'])->group(function () {
-    Route::get('/metge', function () {
-        return view('metge.menu', ['usuari' => Auth::guard('usuari')->user()]);
-    })->name('metge.menu');
+    Route::get('/metge', [MetgeDashboardController::class, 'index'])->name('metge.menu');
 
     Route::get('/metge/presentacions', [PresentacioController::class, 'llistatMetge'])->name('metge.presentacions.index');
 
@@ -89,9 +88,7 @@ Route::middleware(['auth:usuari', 'rol:metge'])->group(function () {
 });
 
 Route::middleware(['auth:usuari', 'rol:familia'])->prefix('familia')->name('familia.')->group(function () {
-    Route::get('/', function () {
-        return view('familia.menu', ['usuari' => Auth::guard('usuari')->user()]);
-    })->name('menu');
+    Route::get('/', [FamiliaDashboardController::class, 'index'])->name('menu');
 
     Route::get('solicituds', [SolicitudController::class, 'indexFamilia'])->name('solicituds.index');
     Route::get('solicituds/create', [SolicitudController::class, 'createFamilia'])->name('solicituds.create');
