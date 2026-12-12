@@ -17,7 +17,7 @@ class SolicitudController extends Controller
      */
     public function index(): View
     {
-        $solicituds = Solicitud::with(['servei', 'familia.usuari'])->get();
+        $solicituds = Solicitud::with(['servei', 'familia.usuari'])->latest('created_at')->get();
 
         return view('admin.solicituds.index', ['solicituds' => $solicituds]);
     }
@@ -43,6 +43,7 @@ class SolicitudController extends Controller
     {
         $solicituds = Solicitud::with('servei')
             ->where('fam_id', Auth::guard('usuari')->id())
+            ->latest('created_at')
             ->get();
 
         return view('familia.solicituds.index', ['solicituds' => $solicituds]);

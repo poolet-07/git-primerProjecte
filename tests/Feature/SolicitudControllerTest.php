@@ -152,6 +152,60 @@ class SolicitudControllerTest extends TestCase
         ]);
     }
 
+    public function test_las_solicitudes_de_la_familia_se_ordenan_por_fecha_descendente(): void
+    {
+        $familia = $this->familia();
+        $servei = $this->servei();
+
+        $antigua = Solicitud::create([
+            'fam_id' => $familia->user_id,
+            'servei_id' => $servei->servei_id,
+            'estat' => 'tancada',
+            'observacions' => 'Solicitud antigua',
+        ]);
+        $antigua->forceFill(['created_at' => now()->subDays(10)])->save();
+
+        $reciente = Solicitud::create([
+            'fam_id' => $familia->user_id,
+            'servei_id' => $servei->servei_id,
+            'estat' => 'pendent',
+            'observacions' => 'Solicitud reciente',
+        ]);
+        $reciente->forceFill(['created_at' => now()])->save();
+
+        $response = $this->actingAs($familia->usuari, 'usuari')->get(route('familia.solicituds.index'));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Solicitud reciente', 'Solicitud antigua']);
+    }
+
+    public function test_el_admin_ve_las_solicitudes_ordenadas_por_fecha_descendente(): void
+    {
+        $familia = $this->familia();
+        $servei = $this->servei();
+
+        $antigua = Solicitud::create([
+            'fam_id' => $familia->user_id,
+            'servei_id' => $servei->servei_id,
+            'estat' => 'tancada',
+            'observacions' => 'Solicitud antigua',
+        ]);
+        $antigua->forceFill(['created_at' => now()->subDays(10)])->save();
+
+        $reciente = Solicitud::create([
+            'fam_id' => $familia->user_id,
+            'servei_id' => $servei->servei_id,
+            'estat' => 'pendent',
+            'observacions' => 'Solicitud reciente',
+        ]);
+        $reciente->forceFill(['created_at' => now()])->save();
+
+        $response = $this->actingAs($this->admin(), 'admin')->get(route('admin.solicituds.index'));
+
+        $response->assertOk();
+        $response->assertSeeInOrder(['Solicitud reciente', 'Solicitud antigua']);
+    }
+
     public function test_el_admin_ve_el_listado_de_todas_las_solicitudes(): void
     {
         $familia = $this->familia();

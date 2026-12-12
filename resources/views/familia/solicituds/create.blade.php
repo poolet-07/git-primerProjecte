@@ -1,25 +1,43 @@
 @extends('layouts.usuari')
 
-@section('content')
-    <h1>Nueva solicitud</h1>
+@section('title', 'Nueva solicitud')
 
-    <form action="{{ route('familia.solicituds.store') }}" method="POST">
+@section('content')
+    <div class="page-head">
+        <div>
+            <h1 class="page-title">Nueva solicitud</h1>
+        </div>
+    </div>
+
+    <form action="{{ route('familia.solicituds.store') }}" method="POST" class="form">
         @csrf
 
-        <label for="servei_id">Servicio:</label>
-        <select id="servei_id" name="servei_id" required>
-            @foreach ($serveis as $servei)
-                <option value="{{ $servei->servei_id }}" @selected(old('servei_id') == $servei->servei_id)>
-                    {{ $servei->tipus }}
-                </option>
-            @endforeach
-        </select>
+        <div class="field">
+            <label for="servei_id">Servicio:</label>
+            <select id="servei_id" name="servei_id" required>
+                <option value="" @selected(old('servei_id') === null) disabled>Elige un servicio</option>
+                @foreach ($serveis as $servei)
+                    <option value="{{ $servei->servei_id }}" @selected(old('servei_id') == $servei->servei_id)>
+                        {{ $servei->tipus }}
+                    </option>
+                @endforeach
+            </select>
+            @error('servei_id')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        <label for="observacions">Comentario:</label>
-        <textarea id="observacions" name="observacions" maxlength="1000">{{ old('observacions') }}</textarea>
+        <div class="field">
+            <label for="observacions">Comentario:</label>
+            <textarea id="observacions" name="observacions" maxlength="1000">{{ old('observacions') }}</textarea>
+            @error('observacions')
+                <p class="field-error">{{ $message }}</p>
+            @enderror
+        </div>
 
-        <button type="submit">Enviar solicitud</button>
+        <div class="form-actions">
+            <button type="submit" class="btn btn--primary">Enviar solicitud</button>
+            <a href="{{ route('familia.solicituds.index') }}" class="btn btn--secondary">Cancelar</a>
+        </div>
     </form>
-
-    <p><a href="{{ route('familia.solicituds.index') }}">Volver al listado</a></p>
 @endsection
