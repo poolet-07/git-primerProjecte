@@ -1,24 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $presentacio->titol }}</title>
-</head>
-<body>
+@extends('layouts.admin')
+
+@section('title', $presentacio->titol)
+
+@section('content')
     <h1>{{ $presentacio->titol }}</h1>
-
-    @if (session('status'))
-        <p>{{ session('status') }}</p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
 
     <p>Ponente: {{ $presentacio->ponent }}</p>
     <p>Fecha: {{ $presentacio->data->format('d/m/Y') }}</p>
@@ -81,5 +66,4 @@
         <a href="{{ route('admin.presentacions.edit', $presentacio) }}">Editar presentación</a> ·
         <a href="{{ route('admin.presentacions.index') }}">Volver al listado</a>
     </p>
-</body>
-</html>
+@endsection

@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalle del administrador</title>
-</head>
-<body>
-    <h1>Detalle del administrador</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Detalle del administrador')
+
+@section('content')
+    <h1>Detalle del administrador</h1>
 
     <p>ID: {{ $admin->id }}</p>
     <p>Usuario: {{ $admin->user }}</p>
@@ -37,9 +26,5 @@
         <p><em>No puedes editar ni eliminar tu propio usuario.</em></p>
     @endif
 
-    <p>
-        <a href="{{ route('admin.administradors.index') }}">Volver al listado</a> ·
-        <a href="{{ route('admin.menu') }}">Menú</a>
-    </p>
-</body>
-</html>
+    <p><a href="{{ route('admin.administradors.index') }}">Volver al listado</a></p>
+@endsection

@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta de administradores</title>
-</head>
-<body>
-    <h1>Alta de administradores</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Alta de administradores')
+
+@section('content')
+    <h1>Alta de administradores</h1>
 
     <form action="{{ route('admin.administradors.store') }}" method="POST">
         @csrf
@@ -31,6 +20,5 @@
         <button type="submit">Enviar</button>
     </form>
 
-    <p><a href="{{ route('admin.menu') }}">Volver al menu</a></p>
-</body>
-</html>
+    <p><a href="{{ route('admin.administradors.index') }}">Volver al listado</a></p>
+@endsection

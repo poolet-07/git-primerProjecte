@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alta de médicos</title>
-</head>
-<body>
-    <h1>Alta de médicos</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Alta de médicos')
+
+@section('content')
+    <h1>Alta de médicos</h1>
 
     <form action="{{ route('admin.metges.store') }}" method="POST">
         @csrf
@@ -43,5 +32,4 @@
     </form>
 
     <p><a href="{{ route('admin.metges.index') }}">Volver al listado</a></p>
-</body>
-</html>
+@endsection

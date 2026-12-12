@@ -1,16 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listado de presentaciones</title>
-</head>
-<body>
-    <h1>Listado de presentaciones</h1>
+@extends('layouts.admin')
 
-    @if (session('status'))
-        <p>{{ session('status') }}</p>
-    @endif
+@section('title', 'Listado de presentaciones')
+
+@section('content')
+    <h1>Listado de presentaciones</h1>
 
     <table>
         <thead>
@@ -45,9 +38,5 @@
         </tbody>
     </table>
 
-    <p>
-        <a href="{{ route('admin.presentacions.create') }}">Nueva presentación</a> ·
-        <a href="{{ route('admin.menu') }}">Menú</a>
-    </p>
-</body>
-</html>
+    <p><a href="{{ route('admin.presentacions.create') }}">Nueva presentación</a></p>
+@endsection

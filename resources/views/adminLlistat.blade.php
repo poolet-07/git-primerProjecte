@@ -1,24 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Listado de administradores</title>
-</head>
-<body>
+@extends('layouts.admin')
+
+@section('title', 'Listado de administradores')
+
+@section('content')
     <h1>Listado de administradores</h1>
-
-    @if (session('status'))
-        <p>{{ session('status') }}</p>
-    @endif
-
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
 
     <table>
         <thead>
@@ -49,12 +34,4 @@
         @endforeach
         </tbody>
     </table>
-
-    <p><a href="{{ route('admin.menu') }}">Menú</a></p>
-
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Cerrar sesión</button>
-    </form>
-</body>
-</html>
+@endsection

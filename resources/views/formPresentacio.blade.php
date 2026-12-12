@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nueva presentación</title>
-</head>
-<body>
-    <h1>Nueva presentación</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Nueva presentación')
+
+@section('content')
+    <h1>Nueva presentación</h1>
 
     <form action="{{ route('admin.presentacions.store') }}" method="POST">
         @csrf
@@ -32,5 +21,4 @@
     </form>
 
     <p><a href="{{ route('admin.presentacions.index') }}">Volver al listado</a></p>
-</body>
-</html>
+@endsection

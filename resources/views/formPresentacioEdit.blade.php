@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar presentación</title>
-</head>
-<body>
-    <h1>Editar presentación</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Editar presentación')
+
+@section('content')
+    <h1>Editar presentación</h1>
 
     <form action="{{ route('admin.presentacions.update', $presentacio) }}" method="POST">
         @csrf
@@ -33,5 +22,4 @@
     </form>
 
     <p><a href="{{ route('admin.presentacions.show', $presentacio) }}">Volver al detalle</a></p>
-</body>
-</html>
+@endsection

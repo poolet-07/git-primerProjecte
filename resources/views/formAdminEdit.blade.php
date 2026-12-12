@@ -1,20 +1,9 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar administrador</title>
-</head>
-<body>
-    <h1>Editar administrador</h1>
+@extends('layouts.admin')
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+@section('title', 'Editar administrador')
+
+@section('content')
+    <h1>Editar administrador</h1>
 
     <p>Usuario: {{ $admin->user }}</p>
 
@@ -32,5 +21,4 @@
         <a href="{{ route('admin.administradors.show', $admin) }}">Volver al detalle</a> ·
         <a href="{{ route('admin.administradors.index') }}">Listado</a>
     </p>
-</body>
-</html>
+@endsection
