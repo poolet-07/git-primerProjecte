@@ -1,0 +1,40 @@
+/* ---------- Etiquetas de estado ---------- */
+
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.badge--pendent {
+    background: #FEF3C7;
+    color: #7A3E07;
+}
+
+.badge--tramitada {
+    background: #DCE9FB;
+    color: #1C3F86;
+}
+
+.badge--tancada {
+    background: #E7EBED;
+    color: var(--color-text-soft);
+}
+
+.badge--actiu {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.badge--inactiu {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+}
+
+.badge--comite {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+}

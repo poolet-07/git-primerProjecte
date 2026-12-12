@@ -1,0 +1,22 @@
+/* ---------- Mensajes (session('status') y errores) ---------- */
+
+.alert {
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    font-size: 14px;
+}
+
+.alert ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.alert--success {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+}
+
+.alert--error {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+}

@@ -1,0 +1,36 @@
+/* ---------- Estructura: menú lateral + contenido ---------- */
+
+.app-shell {
+    display: flex;
+    flex-wrap: wrap;
+    min-height: calc(100vh - 69px);
+}
+
+.app-main {
+    flex: 999 1 560px;
+    min-width: 0;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 36px 40px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* En móvil el menú pasa arriba, a lo ancho */
+@media (max-width: 800px) {
+    .app-header {
+        padding: 12px 16px;
+    }
+
+    .app-nav {
+        max-width: none;
+        border-right: 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .app-main {
+        padding: 24px 16px 40px;
+    }
+}

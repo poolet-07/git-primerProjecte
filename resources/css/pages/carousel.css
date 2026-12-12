@@ -1,0 +1,155 @@
+/* ---------- Hero de fotos de trobades (arriba del panel) ---------- */
+
+.hero {
+    position: relative;
+    width: 100%;
+    height: 380px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--color-surface-alt);
+}
+
+.hero:focus-visible {
+    outline: 3px solid rgba(15, 110, 116, 0.35);
+    outline-offset: 1px;
+}
+
+@media (max-width: 800px) {
+    .hero {
+        height: 240px;
+    }
+}
+
+.hero__track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s ease;
+}
+
+.hero__slide {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+}
+
+.hero__slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 24px 28px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0) 70%);
+    color: #FFFFFF;
+}
+
+.hero__meta {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.hero__link {
+    align-self: flex-start;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.hero__button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(27, 42, 51, 0.35);
+    color: #FFFFFF;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.hero__button:hover {
+    background: rgba(27, 42, 51, 0.55);
+}
+
+.hero__button:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 1px;
+}
+
+.hero__button--prev {
+    left: 14px;
+}
+
+.hero__button--next {
+    right: 14px;
+}
+
+.hero__pause {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: rgba(27, 42, 51, 0.35);
+    color: #FFFFFF;
+    cursor: pointer;
+}
+
+.hero__pause:hover {
+    background: rgba(27, 42, 51, 0.55);
+}
+
+.hero__pause:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 1px;
+}
+
+.hero__dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.hero__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.hero__dot[aria-current="true"] {
+    background: #FFFFFF;
+}
+
+.hero__dot:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 2px;
+}

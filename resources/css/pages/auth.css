@@ -1,0 +1,40 @@
+/* ---------- Páginas de autenticación (login, recuperar, restablecer) ---------- */
+
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--color-bg);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.auth-card .app-brand {
+    justify-content: center;
+}
+
+.auth-card .page-title {
+    text-align: center;
+}
+
+.auth-card .form {
+    max-width: none;
+}
+
+.auth-card .btn {
+    width: 100%;
+}
+
+.auth-card__footer {
+    margin: 0;
+    text-align: center;
+    font-size: 14px;
+}

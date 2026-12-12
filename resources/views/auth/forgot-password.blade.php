@@ -4,31 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Recuperar contraseña</title>
+    @vite('resources/css/app.css')
 </head>
 <body>
-    <h1>Recuperar contraseña</h1>
+    <div class="auth-page">
+        <div class="card auth-card">
+            <div class="app-brand">
+                <span class="app-brand__mark">LAL</span>
+                <span class="app-brand__text">
+                    <span class="app-brand__name">LAL-D</span>
+                    <span class="app-brand__sub">Intranet</span>
+                </span>
+            </div>
 
-    @if (session('status'))
-        <p>{{ session('status') }}</p>
-    @endif
+            <h1 class="page-title">Recuperar contraseña</h1>
 
-    @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+            @if (session('status'))
+                <div class="alert alert--success">{{ session('status') }}</div>
+            @endif
 
-    <form action="{{ route('password.email') }}" method="POST">
-        @csrf
+            @if ($errors->any())
+                <div class="alert alert--error">
+                    <ul>
+                        @foreach ($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
 
-        <label for="correu">Correo:</label>
-        <input id="correu" type="email" name="correu" value="{{ old('correu') }}" required>
+            <form action="{{ route('password.email') }}" method="POST" class="form">
+                @csrf
 
-        <button type="submit">Enviar enlace</button>
-    </form>
+                <div class="field">
+                    <label for="correu">Correo:</label>
+                    <input id="correu" type="email" name="correu" value="{{ old('correu') }}" required>
+                </div>
 
-    <p><a href="{{ route('login') }}">Volver al login</a></p>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn--primary">Enviar enlace</button>
+                </div>
+            </form>
+
+            <p class="auth-card__footer"><a href="{{ route('login') }}">Volver al login</a></p>
+        </div>
+    </div>
 </body>
 </html>
