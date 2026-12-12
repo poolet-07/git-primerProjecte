@@ -8,7 +8,7 @@ class Servei extends Model
 {
     protected $table = 'serveis';
 
-    public function families(): BelongsToMany{
-        return $this->belongsToMany(Familia::class, 'solicitud');
-    }
+    protected $primaryKey = 'servei_id';
+
+    protected $fillable = ['tipus'];
 }

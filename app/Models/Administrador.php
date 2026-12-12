@@ -2,11 +2,28 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
 
-class Administrador extends Model
+class Administrador extends Authenticatable
 {
-    protected $fillable = ['user', 'pwd'];
-
     protected $table = 'administradors';
+
+    protected $fillable = ['user', 'correu', 'pwd'];
+
+    protected $hidden = ['pwd'];
+
+    public function getAuthPassword(): string
+    {
+        return $this->pwd;
+    }
+
+    public function getAuthPasswordName(): string
+    {
+        return 'pwd';
+    }
+
+    public function getRememberTokenName(): string
+    {
+        return '';
+    }
 }
