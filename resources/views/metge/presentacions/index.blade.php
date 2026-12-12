@@ -1,19 +1,19 @@
 @extends('layouts.usuari')
 
-@section('title', 'Presentaciones')
+@section('title', 'Presentacions')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Presentaciones</h1>
+            <h1 class="page-title">Presentacions</h1>
         </div>
     </div>
 
     @unless ($potVeureDocumentacio)
         <div class="card">
             <p>
-                La documentación de las presentaciones está reservada a los miembros del Comité de Expertos.
-                Si quieres formar parte del comité, contacta con la asociación.
+                La documentació de les presentacions està reservada als membres del Comitè d'Experts.
+                Si vols formar part del comitè, contacta amb l'associació.
             </p>
         </div>
     @else
@@ -26,13 +26,13 @@
                     </div>
                 </div>
 
-                <h3 class="section-title">Documentos</h3>
+                <h3 class="section-title">Documents</h3>
                 <div class="table-wrap">
                     <table class="table">
                         <thead>
                             <tr>
-                                <th>Documento</th>
-                                <th>Tipo</th>
+                                <th>Document</th>
+                                <th>Tipus</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -41,15 +41,15 @@
                                     <td><a href="{{ route('documents-pre.download', $document) }}">{{ $document->nom_original }}</a></td>
                                     <td>
                                         @switch($document->tipus)
-                                            @case('presentacio') Presentación @break
+                                            @case('presentacio') Presentació @break
                                             @case('acta') Acta @break
-                                            @case('ordre_del_dia') Orden del día @break
+                                            @case('ordre_del_dia') Ordre del dia @break
                                         @endswitch
                                     </td>
                                 </tr>
                             @empty
                                 <tr>
-                                    <td colspan="2" class="table__empty">No hay documentos.</td>
+                                    <td colspan="2" class="table__empty">No hi ha documents.</td>
                                 </tr>
                             @endforelse
                         </tbody>
@@ -60,16 +60,16 @@
                 @if ($presentacio->fotos_pre->isNotEmpty())
                     <div class="gallery">
                         @foreach ($presentacio->fotos_pre as $foto)
-                            <img src="{{ route('fotos-pre.download', $foto) }}" alt="Foto de la presentación">
+                            <img src="{{ route('fotos-pre.download', $foto) }}" alt="Foto de la presentació">
                         @endforeach
                     </div>
                 @else
-                    <p>No hay fotos.</p>
+                    <p>No hi ha fotos.</p>
                 @endif
             </div>
         @empty
             <div class="card">
-                <p>Todavía no hay ninguna presentación.</p>
+                <p>Encara no hi ha cap presentació.</p>
             </div>
         @endforelse
     @endunless

@@ -54,7 +54,7 @@ class TrobadaController extends Controller
             'pdf_info' => $validated['pdf_info']->store("trobades/{$trobada->trob_id}", 'local'),
         ]);
 
-        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Trobada creada correctamente.');
+        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Trobada creada correctament.');
     }
 
     /**
@@ -95,7 +95,7 @@ class TrobadaController extends Controller
 
         $trobada->update($validated);
 
-        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Trobada actualizada correctamente.');
+        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Trobada actualitzada correctament.');
     }
 
     /**
@@ -115,7 +115,7 @@ class TrobadaController extends Controller
 
         $trobada->delete();
 
-        return redirect()->route('admin.trobades.index')->with('status', 'Trobada eliminada correctamente.');
+        return redirect()->route('admin.trobades.index')->with('status', 'Trobada eliminada correctament.');
     }
 
     /**

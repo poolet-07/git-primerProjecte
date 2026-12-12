@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Nueva trobada')
+@section('title', 'Nova trobada')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Nueva trobada</h1>
+            <h1 class="page-title">Nova trobada</h1>
         </div>
     </div>
 
@@ -13,7 +13,7 @@
         @csrf
 
         <div class="field">
-            <label for="data">Fecha:</label>
+            <label for="data">Data:</label>
             <input id="data" type="date" name="data" value="{{ old('data') }}" required>
             @error('data')
                 <p class="field-error">{{ $message }}</p>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="field">
-            <label for="ciutat">Ciudad:</label>
+            <label for="ciutat">Ciutat:</label>
             <input id="ciutat" type="text" name="ciutat" value="{{ old('ciutat') }}" required maxlength="100">
             @error('ciutat')
                 <p class="field-error">{{ $message }}</p>
@@ -37,7 +37,7 @@
         </div>
 
         <div class="field">
-            <label for="descripcio">Descripción:</label>
+            <label for="descripcio">Descripció:</label>
             <textarea id="descripcio" name="descripcio" required>{{ old('descripcio') }}</textarea>
             @error('descripcio')
                 <p class="field-error">{{ $message }}</p>
@@ -45,7 +45,7 @@
         </div>
 
         <div class="field">
-            <label for="pdf_info">PDF informativo:</label>
+            <label for="pdf_info">PDF informatiu:</label>
             <input id="pdf_info" type="file" name="pdf_info" accept="application/pdf" required>
             @error('pdf_info')
                 <p class="field-error">{{ $message }}</p>
@@ -54,7 +54,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Enviar</button>
-            <a href="{{ route('admin.trobades.index') }}" class="btn btn--secondary">Cancelar</a>
+            <a href="{{ route('admin.trobades.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

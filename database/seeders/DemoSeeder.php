@@ -149,12 +149,13 @@ class DemoSeeder extends Seeder
         DB::transaction(function () use ($faker, $families, $serveis) {
             for ($i = 1; $i <= self::NUM_SOLICITUDS; $i++) {
                 $mesosAtras = $faker->numberBetween(0, 7);
+                $servei = $faker->randomElement($serveis);
 
                 Solicitud::create([
                     'fam_id' => $faker->randomElement($families)->user_id,
-                    'servei_id' => $faker->randomElement($serveis)->servei_id,
+                    'servei_id' => $servei->servei_id,
                     'estat' => $faker->randomElement($this->estatsPonderats($mesosAtras)),
-                    'observacions' => $faker->boolean(70) ? $faker->randomElement($this->comentarisSolicitud()) : null,
+                    'observacions' => $faker->boolean(70) ? $faker->randomElement($this->comentarisPerServei($servei->tipus)) : null,
                 ])->forceFill([
                     'created_at' => $this->dataDinsDelMes($faker, $mesosAtras),
                 ])->save();
@@ -204,7 +205,7 @@ class DemoSeeder extends Seeder
             foreach ($publicacions as $any => $dades) {
                 Publicacio::create([
                     'any' => $any,
-                    'autor' => $faker->name(),
+                    'autor' => $this->nomComplet($faker),
                     'titol' => $dades['titol'],
                     'url' => 'https://example.com/publicacions/'.$any.'-'.Str::slug($dades['titol']),
                     'revista' => $dades['revista'],
@@ -214,49 +215,86 @@ class DemoSeeder extends Seeder
     }
 
     /**
+     * Nom i cognoms, sense tractaments ("Sr.", "Dra."...) ni sufixos ("Hijo",
+     * "Segundo"...): el que pot generar Faker amb `name()`.
+     */
+    private function nomComplet(Generator $faker): string
+    {
+        $nom = $faker->boolean() ? $faker->firstNameMale() : $faker->firstNameFemale();
+
+        return "{$nom} {$faker->lastName()} {$faker->lastName()}";
+    }
+
+    /**
+     * Comentaris versemblants, coherents amb el tipus de servei sol·licitat.
+     *
      * @return array<int, string>
      */
-    private function comentarisSolicitud(): array
+    private function comentarisPerServei(string $tipusServei): array
     {
-        return [
-            'Querríamos información sobre ayudas para los desplazamientos a las revisiones médicas.',
-            'Necesitamos apoyo psicológico para toda la familia, la situación nos está superando un poco.',
-            '¿Podrían orientarnos sobre la dieta recomendada para nuestro hijo?',
-            'Nos gustaría hablar con un profesional sobre cómo explicarle la enfermedad a su hermano pequeño.',
-            'Solicitamos una cita con el Comité de Expertos lo antes posible, por favor.',
-            'Agradeceríamos información sobre asociaciones de apoyo en nuestra zona.',
-            'Estamos preocupados por los últimos resultados analíticos, ¿podrían revisarlos?',
-            'Nos gustaría asistir a la próxima trobada pero necesitamos más información sobre horarios.',
-            '¿Hay alguna ayuda económica disponible para el tratamiento?',
-            'Querríamos una segunda opinión médica sobre el tratamiento actual.',
-            'Nuestra hija empieza el colegio este curso y nos preocupa cómo gestionar su alimentación allí.',
-            'Nos gustaría recibir apoyo para tramitar el certificado de discapacidad.',
-            'Llevamos meses esperando cita con el especialista, ¿pueden ayudarnos a agilizarlo?',
-            'Gracias por la atención recibida hasta ahora, solo queríamos haceros una consulta rápida.',
-        ];
+        return match ($tipusServei) {
+            'Suport psicològic' => [
+                'Necessitem suport psicològic per a tota la família, la situació ens està superant una mica.',
+                'Ens agradaria parlar amb un professional sobre com explicar-li la malaltia al seu germà petit.',
+                "Estem molt preocupats i ens costa gestionar l'ansietat des del diagnòstic.",
+                'La nostra filla té por de les revisions, voldríem orientació per acompanyar-la millor.',
+                'Portem mesos amb molt estrès i ens aniria bé parlar-ne amb algú.',
+            ],
+            'Suport social' => [
+                'Voldríem informació sobre ajudes per als desplaçaments a les revisions mèdiques.',
+                'Ens agradaria rebre suport per tramitar el certificat de discapacitat.',
+                'Hi ha alguna ajuda econòmica disponible per al tractament?',
+                'Agrairíem informació sobre associacions de suport a la nostra zona.',
+                'El nostre fill comença l\'escola aquest curs i ens preocupa com gestionar-ho amb el centre.',
+                "Necessitem orientació sobre els tràmits per a la targeta d'aparcament per a persones amb discapacitat.",
+            ],
+            'Assessorament clínic' => [
+                'Podrien orientar-nos sobre la dieta recomanada per al nostre fill?',
+                'Estem preocupats pels últims resultats analítics, podrien revisar-los?',
+                'Voldríem una segona opinió mèdica sobre el tractament actual.',
+                "Portem mesos esperant cita amb l'especialista, poden ajudar-nos a agilitzar-ho?",
+                'Tenim dubtes sobre els efectes secundaris de la medicació actual.',
+                'Voldríem saber si cal fer algun seguiment especial abans de la pròxima revisió.',
+            ],
+            default => [
+                'Gràcies per l\'atenció rebuda fins ara, només volíem fer-vos una consulta ràpida.',
+            ],
+        };
     }
 
     private function crearPresentacions(Generator $faker): void
     {
         $presentacions = [
-            ['titol' => 'Avances en el diagnóstico precoz', 'ponent' => 'Dra. '.$faker->lastName(), 'data' => '2026-02-10'],
-            ['titol' => 'Actualización de protocolos clínicos', 'ponent' => 'Dr. '.$faker->lastName(), 'data' => '2026-05-22'],
-            ['titol' => 'Resultados del estudio multicéntrico', 'ponent' => 'Dra. '.$faker->lastName(), 'data' => '2026-09-14'],
+            ['titol' => 'Avances en el diagnóstico precoz', 'ponent' => 'Dra. '.$faker->lastName(), 'data' => '2026-02-10', 'tipusDocuments' => ['presentacio', 'acta', 'ordre_del_dia']],
+            ['titol' => 'Actualización de protocolos clínicos', 'ponent' => 'Dr. '.$faker->lastName(), 'data' => '2026-05-22', 'tipusDocuments' => ['presentacio', 'acta', 'ordre_del_dia']],
+            ['titol' => 'Resultados del estudio multicéntrico', 'ponent' => 'Dra. '.$faker->lastName(), 'data' => '2026-09-14', 'tipusDocuments' => ['presentacio']],
         ];
 
-        DB::transaction(function () use ($presentacions) {
+        $nomsFitxer = [
+            'presentacio' => 'presentacio.pdf',
+            'acta' => 'acta.pdf',
+            'ordre_del_dia' => 'ordre-del-dia.pdf',
+        ];
+
+        DB::transaction(function () use ($presentacions, $nomsFitxer) {
             foreach ($presentacions as $dades) {
+                $tipusDocuments = $dades['tipusDocuments'];
+                unset($dades['tipusDocuments']);
+
                 $presentacio = Presentacio::create($dades);
 
-                $ruta = "documents_pre/{$presentacio->pre_id}/documento.pdf";
-                Storage::disk('local')->put($ruta, $this->pdfMinim());
+                foreach ($tipusDocuments as $tipus) {
+                    $nomFitxer = $nomsFitxer[$tipus];
+                    $ruta = "documents_pre/{$presentacio->pre_id}/{$nomFitxer}";
+                    Storage::disk('local')->put($ruta, $this->pdfMinim());
 
-                DocumentPre::create([
-                    'pre_id' => $presentacio->pre_id,
-                    'tipus' => 'presentacio',
-                    'ruta' => $ruta,
-                    'nom_original' => 'documento.pdf',
-                ]);
+                    DocumentPre::create([
+                        'pre_id' => $presentacio->pre_id,
+                        'tipus' => $tipus,
+                        'ruta' => $ruta,
+                        'nom_original' => $nomFitxer,
+                    ]);
+                }
             }
         });
     }

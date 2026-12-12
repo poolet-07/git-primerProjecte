@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Nueva publicación')
+@section('title', 'Nova publicació')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Nueva publicación</h1>
+            <h1 class="page-title">Nova publicació</h1>
         </div>
     </div>
 
@@ -13,7 +13,7 @@
         @csrf
 
         <div class="field">
-            <label for="any">Año:</label>
+            <label for="any">Any:</label>
             <input id="any" type="number" name="any" value="{{ old('any') }}" required min="1900" max="{{ date('Y') }}">
             @error('any')
                 <p class="field-error">{{ $message }}</p>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="field">
-            <label for="titol">Título:</label>
+            <label for="titol">Títol:</label>
             <input id="titol" type="text" name="titol" value="{{ old('titol') }}" required maxlength="255">
             @error('titol')
                 <p class="field-error">{{ $message }}</p>
@@ -54,7 +54,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Enviar</button>
-            <a href="{{ route('admin.publicacions.index') }}" class="btn btn--secondary">Cancelar</a>
+            <a href="{{ route('admin.publicacions.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

@@ -35,10 +35,10 @@ class PasswordResetController extends Controller
         }
 
         if ($estado === Password::RESET_LINK_SENT) {
-            return back()->with('status', 'Te hemos enviado un enlace para restablecer tu contraseña.');
+            return back()->with('status', "T'hem enviat un enllaç per restablir la contrasenya.");
         }
 
-        return back()->withErrors(['correu' => 'No existe ninguna cuenta con ese correo.'])->onlyInput('correu');
+        return back()->withErrors(['correu' => 'No existeix cap compte amb aquest correu.'])->onlyInput('correu');
     }
 
     /**
@@ -83,9 +83,9 @@ class PasswordResetController extends Controller
         }
 
         if ($estado === Password::PASSWORD_RESET) {
-            return redirect()->route('login')->with('status', 'Contraseña actualizada correctamente.');
+            return redirect()->route('login')->with('status', 'Contrasenya actualitzada correctament.');
         }
 
-        return back()->withErrors(['correu' => 'El enlace no es válido o ha caducado.'])->onlyInput('correu');
+        return back()->withErrors(['correu' => "L'enllaç no és vàlid o ha caducat."])->onlyInput('correu');
     }
 }

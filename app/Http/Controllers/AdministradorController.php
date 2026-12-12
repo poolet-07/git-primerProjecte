@@ -47,7 +47,7 @@ class AdministradorController extends Controller
             'pwd' => Hash::make($validated['pwd']),
         ]);
 
-        return redirect()->route('admin.administradors.index')->with('status', 'Administrador creado correctamente.');
+        return redirect()->route('admin.administradors.index')->with('status', 'Administrador creat correctament.');
     }
 
     /**
@@ -72,7 +72,7 @@ class AdministradorController extends Controller
 
         if ($this->esAdminActual($admin)) {
             return redirect()->route('admin.administradors.show', $admin)
-                ->withErrors(['admin' => 'No puedes editar tu propio usuario.']);
+                ->withErrors(['admin' => 'No pots editar el teu propi usuari.']);
         }
 
         return view('admin.administradors.edit', ['admin' => $admin]);
@@ -87,7 +87,7 @@ class AdministradorController extends Controller
 
         if ($this->esAdminActual($admin)) {
             return redirect()->route('admin.administradors.show', $admin)
-                ->withErrors(['admin' => 'No puedes modificar tu propio usuario.']);
+                ->withErrors(['admin' => 'No pots modificar el teu propi usuari.']);
         }
 
         $validated = $request->validate([
@@ -97,7 +97,7 @@ class AdministradorController extends Controller
         $admin->pwd = Hash::make($validated['pwd']);
         $admin->save();
 
-        return redirect()->route('admin.administradors.index')->with('status', 'Administrador actualizado correctamente.');
+        return redirect()->route('admin.administradors.index')->with('status', 'Administrador actualitzat correctament.');
     }
 
     /**
@@ -109,12 +109,12 @@ class AdministradorController extends Controller
 
         if ($this->esAdminActual($admin)) {
             return redirect()->route('admin.administradors.show', $admin)
-                ->withErrors(['admin' => 'No puedes eliminar tu propio usuario.']);
+                ->withErrors(['admin' => 'No pots eliminar el teu propi usuari.']);
         }
 
         $admin->delete();
 
-        return redirect()->route('admin.administradors.index')->with('status', 'Administrador eliminado correctamente.');
+        return redirect()->route('admin.administradors.index')->with('status', 'Administrador eliminat correctament.');
     }
 
     private function esAdminActual(Administrador $admin): bool

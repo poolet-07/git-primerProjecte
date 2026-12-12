@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Editar médico')
+@section('title', 'Editar metge')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Editar médico</h1>
+            <h1 class="page-title">Editar metge</h1>
         </div>
     </div>
 
@@ -14,7 +14,7 @@
         @method('PUT')
 
         <div class="field">
-            <label for="nom">Nombre:</label>
+            <label for="nom">Nom:</label>
             <input id="nom" type="text" name="nom" value="{{ old('nom', $metge->usuari->nom) }}" required maxlength="100">
             @error('nom')
                 <p class="field-error">{{ $message }}</p>
@@ -22,7 +22,7 @@
         </div>
 
         <div class="field">
-            <label for="correu">Correo:</label>
+            <label for="correu">Correu:</label>
             <input id="correu" type="email" name="correu" value="{{ old('correu', $metge->usuari->correu) }}" required maxlength="255">
             @error('correu')
                 <p class="field-error">{{ $message }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="field">
-            <label for="telefon">Teléfono:</label>
+            <label for="telefon">Telèfon:</label>
             <input id="telefon" type="text" name="telefon" value="{{ old('telefon', $metge->usuari->telefon) }}" required maxlength="20">
             @error('telefon')
                 <p class="field-error">{{ $message }}</p>
@@ -47,12 +47,12 @@
 
         <div class="field field--check">
             <input id="comite_experts" type="checkbox" name="comite_experts" value="1" {{ old('comite_experts', $metge->comite_experts) ? 'checked' : '' }}>
-            <label for="comite_experts">Miembro del Comité de Expertos</label>
+            <label for="comite_experts">Membre del Comitè d'Experts</label>
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn--primary">Guardar</button>
-            <a href="{{ route('admin.metges.index') }}" class="btn btn--secondary">Cancelar</a>
+            <button type="submit" class="btn btn--primary">Desar</button>
+            <a href="{{ route('admin.metges.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

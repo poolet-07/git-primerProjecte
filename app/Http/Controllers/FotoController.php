@@ -27,7 +27,7 @@ class FotoController extends Controller
             'ruta' => $ruta,
         ]);
 
-        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Foto subida correctamente.');
+        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Foto pujada correctament.');
     }
 
     /**
@@ -40,7 +40,7 @@ class FotoController extends Controller
         Storage::disk('local')->delete($foto->ruta);
         $foto->delete();
 
-        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Foto eliminada correctamente.');
+        return redirect()->route('admin.trobades.show', $trobada)->with('status', 'Foto eliminada correctament.');
     }
 
     /**

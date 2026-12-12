@@ -104,7 +104,7 @@ class AuthControllerTest extends TestCase
         ]);
 
         $response->assertSessionHasErrors([
-            'correu' => 'Tu cuenta está desactivada. Contacta con la asociación.',
+            'correu' => "El teu compte està desactivat. Contacta amb l'associació.",
         ]);
         $this->assertFalse(Auth::guard('usuari')->check());
     }

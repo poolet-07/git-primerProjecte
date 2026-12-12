@@ -14,7 +14,7 @@
         @method('PUT')
 
         <div class="field">
-            <label for="data">Fecha:</label>
+            <label for="data">Data:</label>
             <input id="data" type="date" name="data" value="{{ old('data', $trobada->data->format('Y-m-d')) }}" required>
             @error('data')
                 <p class="field-error">{{ $message }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="field">
-            <label for="ciutat">Ciudad:</label>
+            <label for="ciutat">Ciutat:</label>
             <input id="ciutat" type="text" name="ciutat" value="{{ old('ciutat', $trobada->ciutat) }}" required maxlength="100">
             @error('ciutat')
                 <p class="field-error">{{ $message }}</p>
@@ -38,7 +38,7 @@
         </div>
 
         <div class="field">
-            <label for="descripcio">Descripción:</label>
+            <label for="descripcio">Descripció:</label>
             <textarea id="descripcio" name="descripcio" required>{{ old('descripcio', $trobada->descripcio) }}</textarea>
             @error('descripcio')
                 <p class="field-error">{{ $message }}</p>
@@ -46,7 +46,7 @@
         </div>
 
         <div class="field">
-            <label for="pdf_info">PDF informativo (déjalo vacío para no cambiarlo):</label>
+            <label for="pdf_info">PDF informatiu (deixa-ho buit per no canviar-lo):</label>
             <input id="pdf_info" type="file" name="pdf_info" accept="application/pdf">
             @error('pdf_info')
                 <p class="field-error">{{ $message }}</p>
@@ -54,8 +54,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn--primary">Guardar</button>
-            <a href="{{ route('admin.trobades.show', $trobada) }}" class="btn btn--secondary">Cancelar</a>
+            <button type="submit" class="btn btn--primary">Desar</button>
+            <a href="{{ route('admin.trobades.show', $trobada) }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

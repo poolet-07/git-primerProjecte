@@ -54,7 +54,7 @@ class PresentacioController extends Controller
 
         $presentacio = Presentacio::create($validated);
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Presentación creada correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Presentació creada correctament.');
     }
 
     /**
@@ -88,7 +88,7 @@ class PresentacioController extends Controller
 
         $presentacio->update($validated);
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Presentación actualizada correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Presentació actualitzada correctament.');
     }
 
     /**
@@ -110,6 +110,6 @@ class PresentacioController extends Controller
 
         $presentacio->delete();
 
-        return redirect()->route('admin.presentacions.index')->with('status', 'Presentación eliminada correctamente.');
+        return redirect()->route('admin.presentacions.index')->with('status', 'Presentació eliminada correctament.');
     }
 }

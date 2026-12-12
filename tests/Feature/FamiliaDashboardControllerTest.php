@@ -76,7 +76,7 @@ class FamiliaDashboardControllerTest extends TestCase
         $response = $this->actingAs($familia->usuari, 'usuari')->get(route('familia.menu'));
 
         $response->assertOk();
-        $response->assertSee('No hay ninguna trobada programada.');
+        $response->assertSee('No hi ha cap trobada programada.');
 
         $trobada = Trobada::create([
             'data' => '2999-01-01',

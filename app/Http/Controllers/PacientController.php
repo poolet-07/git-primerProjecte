@@ -38,7 +38,7 @@ class PacientController extends Controller
 
         Pacient::create($validated);
 
-        return redirect()->route('admin.pacients.index')->with('status', 'Paciente creado correctamente.');
+        return redirect()->route('admin.pacients.index')->with('status', 'Pacient creat correctament.');
     }
 
     /**
@@ -61,7 +61,7 @@ class PacientController extends Controller
 
         $pacient->update($validated);
 
-        return redirect()->route('admin.pacients.index')->with('status', 'Paciente actualizado correctamente.');
+        return redirect()->route('admin.pacients.index')->with('status', 'Pacient actualitzat correctament.');
     }
 
     /**
@@ -71,7 +71,7 @@ class PacientController extends Controller
     {
         $pacient->delete();
 
-        return redirect()->route('admin.pacients.index')->with('status', 'Paciente eliminado correctamente.');
+        return redirect()->route('admin.pacients.index')->with('status', 'Pacient eliminat correctament.');
     }
 
     /**

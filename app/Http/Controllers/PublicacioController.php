@@ -29,7 +29,7 @@ class PublicacioController extends Controller
     {
         Publicacio::create($this->validarDatos($request));
 
-        return redirect()->route('admin.publicacions.index')->with('status', 'Publicación creada correctamente.');
+        return redirect()->route('admin.publicacions.index')->with('status', 'Publicació creada correctament.');
     }
 
     public function edit(Publicacio $publicacio): View
@@ -41,14 +41,14 @@ class PublicacioController extends Controller
     {
         $publicacio->update($this->validarDatos($request));
 
-        return redirect()->route('admin.publicacions.index')->with('status', 'Publicación actualizada correctamente.');
+        return redirect()->route('admin.publicacions.index')->with('status', 'Publicació actualitzada correctament.');
     }
 
     public function destroy(Publicacio $publicacio): RedirectResponse
     {
         $publicacio->delete();
 
-        return redirect()->route('admin.publicacions.index')->with('status', 'Publicación eliminada correctamente.');
+        return redirect()->route('admin.publicacions.index')->with('status', 'Publicació eliminada correctament.');
     }
 
     public function enviar(Request $request): RedirectResponse
@@ -67,7 +67,7 @@ class PublicacioController extends Controller
             Mail::to($metge->usuari->correu)->send(new PublicacionsCompartides($publicacions));
         }
 
-        return redirect()->route('admin.publicacions.index')->with('status', 'Publicaciones enviadas correctamente.');
+        return redirect()->route('admin.publicacions.index')->with('status', 'Publicacions enviades correctament.');
     }
 
     public function indexMetge(): View

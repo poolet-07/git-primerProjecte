@@ -28,7 +28,7 @@ class FotoPreController extends Controller
             'ruta' => $ruta,
         ]);
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto subida correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto pujada correctament.');
     }
 
     /**
@@ -41,7 +41,7 @@ class FotoPreController extends Controller
         Storage::disk('local')->delete($fotoPre->ruta);
         $fotoPre->delete();
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto eliminada correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Foto eliminada correctament.');
     }
 
     /**

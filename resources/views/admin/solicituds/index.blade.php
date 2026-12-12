@@ -1,24 +1,24 @@
 @extends('layouts.admin')
 
-@section('title', 'Listado de solicitudes')
+@section('title', 'Llistat de sol·licituds')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Listado de solicitudes</h1>
+            <h1 class="page-title">Llistat de sol·licituds</h1>
         </div>
     </div>
 
     @php
-        $estats = ['pendent' => 'Pendiente', 'tramitada' => 'Tramitada al profesional', 'tancada' => 'Cerrada'];
+        $estats = ['pendent' => 'Pendent', 'tramitada' => 'Tramitada al professional', 'tancada' => 'Tancada'];
         $familiesNoms = $solicituds->map(fn ($solicitud) => $solicitud->familia->usuari->nom)->unique()->sort()->values();
     @endphp
 
     <div class="card filters">
         <div class="field">
-            <label for="filtre_estat">Filtrar por estado:</label>
+            <label for="filtre_estat">Filtrar per estat:</label>
             <select id="filtre_estat" onchange="filtrarSolicituds()">
-                <option value="">Todos</option>
+                <option value="">Tots</option>
                 @foreach ($estats as $valor => $etiqueta)
                     <option value="{{ $valor }}">{{ $etiqueta }}</option>
                 @endforeach
@@ -26,9 +26,9 @@
         </div>
 
         <div class="field">
-            <label for="filtre_familia">Filtrar por familia:</label>
+            <label for="filtre_familia">Filtrar per família:</label>
             <select id="filtre_familia" onchange="filtrarSolicituds()">
-                <option value="">Todas</option>
+                <option value="">Totes</option>
                 @foreach ($familiesNoms as $nom)
                     <option value="{{ $nom }}">{{ $nom }}</option>
                 @endforeach
@@ -40,12 +40,12 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Familia</th>
-                    <th>Servicio</th>
-                    <th>Estado</th>
-                    <th>Fecha</th>
-                    <th>Comentario</th>
-                    <th>Acciones</th>
+                    <th>Família</th>
+                    <th>Servei</th>
+                    <th>Estat</th>
+                    <th>Data</th>
+                    <th>Comentari</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody id="solicituds_tbody">
@@ -65,13 +65,13 @@
                                         <option value="{{ $valor }}" @selected($solicitud->estat === $valor)>{{ $etiqueta }}</option>
                                     @endforeach
                                 </select>
-                                <button type="submit" class="btn btn--sm btn--primary">Guardar</button>
+                                <button type="submit" class="btn btn--sm btn--primary">Desar</button>
                             </form>
                         </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="table__empty">Todavía no hay ninguna solicitud.</td>
+                        <td colspan="6" class="table__empty">Encara no hi ha cap sol·licitud.</td>
                     </tr>
                 @endforelse
             </tbody>

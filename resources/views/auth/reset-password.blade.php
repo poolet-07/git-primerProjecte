@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Restablecer contraseña</title>
+    <title>Restablir contrasenya</title>
     @vite('resources/css/app.css')
 </head>
 <body>
@@ -17,7 +17,7 @@
                 </span>
             </div>
 
-            <h1 class="page-title">Restablecer contraseña</h1>
+            <h1 class="page-title">Restablir contrasenya</h1>
 
             @if ($errors->any())
                 <div class="alert alert--error">
@@ -35,22 +35,22 @@
                 <input type="hidden" name="token" value="{{ $token }}">
 
                 <div class="field">
-                    <label for="correu">Correo:</label>
+                    <label for="correu">Correu:</label>
                     <input id="correu" type="email" name="correu" value="{{ old('correu', $correu) }}" required>
                 </div>
 
                 <div class="field">
-                    <label for="pwd">Nueva contraseña:</label>
+                    <label for="pwd">Contrasenya nova:</label>
                     <input id="pwd" type="password" name="pwd" required minlength="8">
                 </div>
 
                 <div class="field">
-                    <label for="pwd_confirmation">Confirmar contraseña:</label>
+                    <label for="pwd_confirmation">Confirmar contrasenya:</label>
                     <input id="pwd_confirmation" type="password" name="pwd_confirmation" required minlength="8">
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn btn--primary">Restablecer</button>
+                    <button type="submit" class="btn btn--primary">Restablir</button>
                 </div>
             </form>
         </div>

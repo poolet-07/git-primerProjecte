@@ -39,13 +39,13 @@ class MetgeDashboardControllerTest extends TestCase
         $responseComite = $this->actingAs($metgeDelComite->usuari, 'usuari')->get(route('metge.menu'));
         $responseComite->assertOk();
         $responseComite->assertSee('Dra. Comitè');
-        $responseComite->assertSee('Eres miembro del Comité de Expertos.');
+        $responseComite->assertSee("Ets membre del Comitè d'Experts.", false);
 
         $responseSense = $this->actingAs($metgeSenseComite->usuari, 'usuari')->get(route('metge.menu'));
         $responseSense->assertOk();
         $responseSense->assertSee('Dr. Sense');
-        $responseSense->assertDontSee('Eres miembro del Comité de Expertos.');
-        $responseSense->assertSee('reservada a los miembros del Comité de Expertos');
+        $responseSense->assertDontSee("Ets membre del Comitè d'Experts.", false);
+        $responseSense->assertSee("reservada als membres del Comitè d'Experts", false);
     }
 
     public function test_el_inicio_de_medico_muestra_las_cinco_publicaciones_mas_recientes(): void

@@ -1,24 +1,24 @@
 @extends('layouts.admin')
 
-@section('title', 'Listado de familias')
+@section('title', 'Llistat de famílies')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Listado de familias</h1>
+            <h1 class="page-title">Llistat de famílies</h1>
         </div>
-        <a href="{{ route('admin.families.create') }}" class="btn btn--primary">Alta de familias</a>
+        <a href="{{ route('admin.families.create') }}" class="btn btn--primary">Alta de famílies</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Nombre</th>
-                    <th>Correo</th>
-                    <th>Población</th>
+                    <th>Nom</th>
+                    <th>Correu</th>
+                    <th>Població</th>
                     <th>Activa</th>
-                    <th>Acciones</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,7 +46,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" class="table__empty">Todavía no hay ninguna familia.</td>
+                    <td colspan="5" class="table__empty">Encara no hi ha cap família.</td>
                 </tr>
             @endforelse
             </tbody>

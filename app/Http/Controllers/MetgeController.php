@@ -62,7 +62,7 @@ class MetgeController extends Controller
             ]);
         });
 
-        return redirect()->route('admin.metges.index')->with('status', 'Médico creado correctamente.');
+        return redirect()->route('admin.metges.index')->with('status', 'Metge creat correctament.');
     }
 
     /**
@@ -101,7 +101,7 @@ class MetgeController extends Controller
             ]);
         });
 
-        return redirect()->route('admin.metges.index')->with('status', 'Médico actualizado correctamente.');
+        return redirect()->route('admin.metges.index')->with('status', 'Metge actualitzat correctament.');
     }
 
     /**
@@ -113,6 +113,6 @@ class MetgeController extends Controller
         $usuari->actiu = ! $usuari->actiu;
         $usuari->save();
 
-        return redirect()->route('admin.metges.index')->with('status', 'Estado actualizado correctamente.');
+        return redirect()->route('admin.metges.index')->with('status', 'Estat actualitzat correctament.');
     }
 }

@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Alta de pacientes')
+@section('title', 'Alta de pacients')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Alta de pacientes</h1>
+            <h1 class="page-title">Alta de pacients</h1>
         </div>
     </div>
 
@@ -13,9 +13,9 @@
         @csrf
 
         <div class="field">
-            <label for="fam_id">Familia:</label>
+            <label for="fam_id">Família:</label>
             <select id="fam_id" name="fam_id" required>
-                <option value="">Selecciona una familia</option>
+                <option value="">Tria una família</option>
                 @foreach ($families as $familia)
                     <option value="{{ $familia->user_id }}" {{ (string) old('fam_id') === (string) $familia->user_id ? 'selected' : '' }}>
                         {{ $familia->usuari->nom }}
@@ -28,7 +28,7 @@
         </div>
 
         <div class="field">
-            <label for="nom">Nombre:</label>
+            <label for="nom">Nom:</label>
             <input id="nom" type="text" name="nom" value="{{ old('nom') }}" required maxlength="100">
             @error('nom')
                 <p class="field-error">{{ $message }}</p>
@@ -36,7 +36,7 @@
         </div>
 
         <div class="field">
-            <label for="data_naix">Fecha de nacimiento:</label>
+            <label for="data_naix">Data de naixement:</label>
             <input id="data_naix" type="date" name="data_naix" value="{{ old('data_naix') }}" required>
             @error('data_naix')
                 <p class="field-error">{{ $message }}</p>
@@ -45,7 +45,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Enviar</button>
-            <a href="{{ route('admin.pacients.index') }}" class="btn btn--secondary">Cancelar</a>
+            <a href="{{ route('admin.pacients.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

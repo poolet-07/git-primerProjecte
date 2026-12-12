@@ -32,7 +32,7 @@ class DocumentPreController extends Controller
             'nom_original' => $fitxer->getClientOriginalName(),
         ]);
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Documento subido correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Document pujat correctament.');
     }
 
     /**
@@ -45,7 +45,7 @@ class DocumentPreController extends Controller
         Storage::disk('local')->delete($documentPre->ruta);
         $documentPre->delete();
 
-        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Documento eliminado correctamente.');
+        return redirect()->route('admin.presentacions.show', $presentacio)->with('status', 'Document eliminat correctament.');
     }
 
     /**

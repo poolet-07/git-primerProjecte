@@ -87,8 +87,8 @@ class AdminDashboardControllerTest extends TestCase
         $response = $this->actingAs($this->admin(), 'admin')->get(route('admin.menu'));
 
         $response->assertOk();
-        $response->assertSee('Panel de control');
-        $response->assertSee('Ninguna programada');
+        $response->assertSee('Tauler de control');
+        $response->assertSee('Cap programada');
     }
 
     public function test_el_panel_muestra_los_conteos_correctos(): void

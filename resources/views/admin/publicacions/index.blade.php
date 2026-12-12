@@ -1,25 +1,25 @@
 @extends('layouts.admin')
 
-@section('title', 'Listado de publicaciones')
+@section('title', 'Llistat de publicacions')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Listado de publicaciones</h1>
+            <h1 class="page-title">Llistat de publicacions</h1>
         </div>
-        <a href="{{ route('admin.publicacions.create') }}" class="btn btn--primary">Nueva publicación</a>
+        <a href="{{ route('admin.publicacions.create') }}" class="btn btn--primary">Nova publicació</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Año</th>
+                    <th>Any</th>
                     <th>Autor</th>
-                    <th>Título</th>
+                    <th>Títol</th>
                     <th>Revista</th>
                     <th>URL</th>
-                    <th>Acciones</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody>
@@ -29,10 +29,10 @@
                         <td>{{ $publicacio->autor }}</td>
                         <td>{{ $publicacio->titol }}</td>
                         <td>{{ $publicacio->revista }}</td>
-                        <td><a href="{{ $publicacio->url }}" target="_blank">{{ $publicacio->url }}</a></td>
+                        <td><a href="{{ $publicacio->url }}" target="_blank" rel="noopener noreferrer">Veure publicació</a></td>
                         <td class="table__actions">
                             <a href="{{ route('admin.publicacions.edit', $publicacio) }}" class="btn btn--sm btn--secondary">Editar</a>
-                            <form action="{{ route('admin.publicacions.destroy', $publicacio) }}" method="POST" onsubmit="return confirm(@js('¿Seguro que quieres eliminar la publicación «' . $publicacio->titol . '»?'))">
+                            <form action="{{ route('admin.publicacions.destroy', $publicacio) }}" method="POST" onsubmit="return confirm(@js('Segur que vols eliminar la publicació «' . $publicacio->titol . '»?'))">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn--sm btn--danger">Eliminar</button>
@@ -41,7 +41,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="6" class="table__empty">Todavía no hay ninguna publicación.</td>
+                        <td colspan="6" class="table__empty">Encara no hi ha cap publicació.</td>
                     </tr>
                 @endforelse
             </tbody>
@@ -52,7 +52,7 @@
         <div class="card">
             <div class="page-head">
                 <div>
-                    <h2 class="page-title">Enviar publicaciones por correo</h2>
+                    <h2 class="page-title">Enviar publicacions per correu</h2>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@
                 @csrf
 
                 <div class="field">
-                    <label>Publicaciones:</label>
+                    <label>Publicacions:</label>
                     @foreach ($publicacions as $publicacio)
                         <div class="field field--check">
                             <input id="publicacio_{{ $publicacio->pub_id }}" type="checkbox" name="publicacions[]" value="{{ $publicacio->pub_id }}">
@@ -73,7 +73,7 @@
                 </div>
 
                 <div class="field">
-                    <label>Médicos:</label>
+                    <label>Metges:</label>
                     @foreach ($metges as $metge)
                         <div class="field field--check">
                             <input id="metge_{{ $metge->user_id }}" type="checkbox" name="metges[]" value="{{ $metge->user_id }}">

@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Editar publicación')
+@section('title', 'Editar publicació')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Editar publicación</h1>
+            <h1 class="page-title">Editar publicació</h1>
         </div>
     </div>
 
@@ -14,7 +14,7 @@
         @method('PUT')
 
         <div class="field">
-            <label for="any">Año:</label>
+            <label for="any">Any:</label>
             <input id="any" type="number" name="any" value="{{ old('any', $publicacio->any) }}" required min="1900" max="{{ date('Y') }}">
             @error('any')
                 <p class="field-error">{{ $message }}</p>
@@ -30,7 +30,7 @@
         </div>
 
         <div class="field">
-            <label for="titol">Título:</label>
+            <label for="titol">Títol:</label>
             <input id="titol" type="text" name="titol" value="{{ old('titol', $publicacio->titol) }}" required maxlength="255">
             @error('titol')
                 <p class="field-error">{{ $message }}</p>
@@ -54,8 +54,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn--primary">Guardar</button>
-            <a href="{{ route('admin.publicacions.index') }}" class="btn btn--secondary">Cancelar</a>
+            <button type="submit" class="btn btn--primary">Desar</button>
+            <a href="{{ route('admin.publicacions.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

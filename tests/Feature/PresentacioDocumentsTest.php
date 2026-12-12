@@ -175,7 +175,7 @@ class PresentacioDocumentsTest extends TestCase
         $response = $this->actingAs($usuari, 'usuari')->get(route('metge.presentacions.index'));
 
         $response->assertOk();
-        $response->assertSee('reservada a los miembros del Comité de Expertos');
+        $response->assertSee("reservada als membres del Comitè d'Experts", false);
         $response->assertDontSee($presentacio->titol);
         $response->assertDontSee($presentacio->ponent);
         $response->assertDontSee('acta.pdf');

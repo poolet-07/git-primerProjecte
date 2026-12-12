@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Recuperar contraseña</title>
+    <title>Recuperar contrasenya</title>
     @vite('resources/css/app.css')
 </head>
 <body>
@@ -17,7 +17,7 @@
                 </span>
             </div>
 
-            <h1 class="page-title">Recuperar contraseña</h1>
+            <h1 class="page-title">Recuperar contrasenya</h1>
 
             @if (session('status'))
                 <div class="alert alert--success">{{ session('status') }}</div>
@@ -37,16 +37,16 @@
                 @csrf
 
                 <div class="field">
-                    <label for="correu">Correo:</label>
+                    <label for="correu">Correu:</label>
                     <input id="correu" type="email" name="correu" value="{{ old('correu') }}" required>
                 </div>
 
                 <div class="form-actions">
-                    <button type="submit" class="btn btn--primary">Enviar enlace</button>
+                    <button type="submit" class="btn btn--primary">Enviar enllaç</button>
                 </div>
             </form>
 
-            <p class="auth-card__footer"><a href="{{ route('login') }}">Volver al login</a></p>
+            <p class="auth-card__footer"><a href="{{ route('login') }}">Tornar a l'inici de sessió</a></p>
         </div>
     </div>
 </body>

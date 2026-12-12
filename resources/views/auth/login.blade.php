@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Iniciar sesión</title>
+    <title>Iniciar sessió</title>
     @vite('resources/css/app.css')
 </head>
 <body>
@@ -17,7 +17,7 @@
                 </span>
             </div>
 
-            <h1 class="page-title">Iniciar sesión</h1>
+            <h1 class="page-title">Iniciar sessió</h1>
 
             @if ($errors->any())
                 <div class="alert alert--error">
@@ -33,12 +33,12 @@
                 @csrf
 
                 <div class="field">
-                    <label for="correu">Correo:</label>
+                    <label for="correu">Correu:</label>
                     <input id="correu" type="email" name="correu" value="{{ old('correu') }}" required>
                 </div>
 
                 <div class="field">
-                    <label for="pwd">Contraseña:</label>
+                    <label for="pwd">Contrasenya:</label>
                     <input id="pwd" type="password" name="pwd" required>
                 </div>
 
@@ -47,7 +47,7 @@
                 </div>
             </form>
 
-            <p class="auth-card__footer"><a href="{{ route('password.request') }}">¿Has olvidado tu contraseña?</a></p>
+            <p class="auth-card__footer"><a href="{{ route('password.request') }}">Has oblidat la contrasenya?</a></p>
         </div>
     </div>
 </body>

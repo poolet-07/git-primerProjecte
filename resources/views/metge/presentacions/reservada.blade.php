@@ -1,20 +1,20 @@
 @extends('layouts.usuari')
 
-@section('title', 'Documentación reservada')
+@section('title', 'Documentació reservada')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Documentación reservada</h1>
+            <h1 class="page-title">Documentació reservada</h1>
         </div>
     </div>
 
     <div class="card">
         <p>
-            Esta documentación está reservada a los miembros del Comité de Expertos.
-            Si quieres formar parte del comité, contacta con la asociación.
+            Aquesta documentació està reservada als membres del Comitè d'Experts.
+            Si vols formar part del comitè, contacta amb l'associació.
         </p>
     </div>
 
-    <p><a href="{{ route('metge.presentacions.index') }}" class="btn btn--secondary btn--sm">Volver</a></p>
+    <p><a href="{{ route('metge.presentacions.index') }}" class="btn btn--secondary btn--sm">Tornar</a></p>
 @endsection

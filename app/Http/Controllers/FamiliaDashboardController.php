@@ -11,9 +11,9 @@ use Illuminate\View\View;
 class FamiliaDashboardController extends Controller
 {
     private const ESTATS = [
-        'pendent' => 'Pendiente',
-        'tramitada' => 'Tramitada al profesional',
-        'tancada' => 'Cerrada',
+        'pendent' => 'Pendent',
+        'tramitada' => 'Tramitada al professional',
+        'tancada' => 'Tancada',
     ];
 
     public function index(): View

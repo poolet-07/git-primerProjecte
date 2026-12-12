@@ -1,11 +1,11 @@
 @extends('layouts.usuari')
 
-@section('title', 'Publicaciones')
+@section('title', 'Publicacions')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Publicaciones científicas</h1>
+            <h1 class="page-title">Publicacions científiques</h1>
         </div>
     </div>
 
@@ -17,9 +17,9 @@
 
     <div class="card filters">
         <div class="field">
-            <label for="filtre_any">Filtrar por año:</label>
+            <label for="filtre_any">Filtrar per any:</label>
             <select id="filtre_any" onchange="filtrarPublicacions()">
-                <option value="">Todos</option>
+                <option value="">Tots</option>
                 @foreach ($anys as $any)
                     <option value="{{ $any }}">{{ $any }}</option>
                 @endforeach
@@ -27,9 +27,9 @@
         </div>
 
         <div class="field">
-            <label for="filtre_revista">Filtrar por revista:</label>
+            <label for="filtre_revista">Filtrar per revista:</label>
             <select id="filtre_revista" onchange="filtrarPublicacions()">
-                <option value="">Todas</option>
+                <option value="">Totes</option>
                 @foreach ($revistes as $revista)
                     <option value="{{ $revista }}">{{ $revista }}</option>
                 @endforeach
@@ -37,9 +37,9 @@
         </div>
 
         <div class="field">
-            <label for="filtre_autor">Filtrar por autor:</label>
+            <label for="filtre_autor">Filtrar per autor:</label>
             <select id="filtre_autor" onchange="filtrarPublicacions()">
-                <option value="">Todos</option>
+                <option value="">Tots</option>
                 @foreach ($autors as $autor)
                     <option value="{{ $autor }}">{{ $autor }}</option>
                 @endforeach
@@ -51,9 +51,9 @@
         <table class="table">
             <thead>
                 <tr>
-                    <th>Año</th>
+                    <th>Any</th>
                     <th>Autor</th>
-                    <th>Título</th>
+                    <th>Títol</th>
                     <th>Revista</th>
                     <th>URL</th>
                 </tr>
@@ -65,11 +65,11 @@
                         <td>{{ $publicacio->autor }}</td>
                         <td>{{ $publicacio->titol }}</td>
                         <td>{{ $publicacio->revista }}</td>
-                        <td><a href="{{ $publicacio->url }}" target="_blank">{{ $publicacio->url }}</a></td>
+                        <td><a href="{{ $publicacio->url }}" target="_blank" rel="noopener noreferrer">Veure publicació</a></td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="table__empty">Todavía no hay ninguna publicación.</td>
+                        <td colspan="5" class="table__empty">Encara no hi ha cap publicació.</td>
                     </tr>
                 @endforelse
             </tbody>

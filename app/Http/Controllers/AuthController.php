@@ -35,7 +35,7 @@ class AuthController extends Controller
         if ($usuari && $usuariProvider->validateCredentials($usuari, $credentials)) {
             if (! $usuari->actiu) {
                 return back()->withErrors([
-                    'correu' => 'Tu cuenta está desactivada. Contacta con la asociación.',
+                    'correu' => "El teu compte està desactivat. Contacta amb l'associació.",
                 ])->onlyInput('correu');
             }
 
@@ -46,7 +46,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors([
-            'correu' => 'Correo o contraseña incorrectos.',
+            'correu' => 'Correu o contrasenya incorrectes.',
         ])->onlyInput('correu');
     }
 

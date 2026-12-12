@@ -1,11 +1,11 @@
 @extends('layouts.usuari')
 
-@section('title', 'Nueva solicitud')
+@section('title', 'Nova sol·licitud')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Nueva solicitud</h1>
+            <h1 class="page-title">Nova sol·licitud</h1>
         </div>
     </div>
 
@@ -13,9 +13,9 @@
         @csrf
 
         <div class="field">
-            <label for="servei_id">Servicio:</label>
+            <label for="servei_id">Servei:</label>
             <select id="servei_id" name="servei_id" required>
-                <option value="" @selected(old('servei_id') === null) disabled>Elige un servicio</option>
+                <option value="" @selected(old('servei_id') === null) disabled>Tria un servei</option>
                 @foreach ($serveis as $servei)
                     <option value="{{ $servei->servei_id }}" @selected(old('servei_id') == $servei->servei_id)>
                         {{ $servei->tipus }}
@@ -28,7 +28,7 @@
         </div>
 
         <div class="field">
-            <label for="observacions">Comentario:</label>
+            <label for="observacions">Comentari:</label>
             <textarea id="observacions" name="observacions" maxlength="1000">{{ old('observacions') }}</textarea>
             @error('observacions')
                 <p class="field-error">{{ $message }}</p>
@@ -36,8 +36,8 @@
         </div>
 
         <div class="form-actions">
-            <button type="submit" class="btn btn--primary">Enviar solicitud</button>
-            <a href="{{ route('familia.solicituds.index') }}" class="btn btn--secondary">Cancelar</a>
+            <button type="submit" class="btn btn--primary">Enviar sol·licitud</button>
+            <a href="{{ route('familia.solicituds.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

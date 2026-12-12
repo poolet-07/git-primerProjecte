@@ -109,7 +109,7 @@ class FamiliaController extends Controller
             $familia->update($canvis);
         });
 
-        return redirect()->route('admin.families.index')->with('status', 'Família actualizada correctamente.');
+        return redirect()->route('admin.families.index')->with('status', 'Família actualitzada correctament.');
     }
 
     /**
@@ -121,6 +121,6 @@ class FamiliaController extends Controller
         $usuari->actiu = ! $usuari->actiu;
         $usuari->save();
 
-        return redirect()->route('admin.families.index')->with('status', 'Estado actualizado correctamente.');
+        return redirect()->route('admin.families.index')->with('status', 'Estat actualitzat correctament.');
     }
 }

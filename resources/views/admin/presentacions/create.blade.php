@@ -1,11 +1,11 @@
 @extends('layouts.admin')
 
-@section('title', 'Nueva presentación')
+@section('title', 'Nova presentació')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Nueva presentación</h1>
+            <h1 class="page-title">Nova presentació</h1>
         </div>
     </div>
 
@@ -13,7 +13,7 @@
         @csrf
 
         <div class="field">
-            <label for="titol">Título:</label>
+            <label for="titol">Títol:</label>
             <input id="titol" type="text" name="titol" value="{{ old('titol') }}" required maxlength="255">
             @error('titol')
                 <p class="field-error">{{ $message }}</p>
@@ -21,7 +21,7 @@
         </div>
 
         <div class="field">
-            <label for="ponent">Ponente:</label>
+            <label for="ponent">Ponent:</label>
             <input id="ponent" type="text" name="ponent" value="{{ old('ponent') }}" required maxlength="100">
             @error('ponent')
                 <p class="field-error">{{ $message }}</p>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="field">
-            <label for="data">Fecha:</label>
+            <label for="data">Data:</label>
             <input id="data" type="date" name="data" value="{{ old('data') }}" required>
             @error('data')
                 <p class="field-error">{{ $message }}</p>
@@ -38,7 +38,7 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Enviar</button>
-            <a href="{{ route('admin.presentacions.index') }}" class="btn btn--secondary">Cancelar</a>
+            <a href="{{ route('admin.presentacions.index') }}" class="btn btn--secondary">Cancel·lar</a>
         </div>
     </form>
 @endsection

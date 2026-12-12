@@ -21,7 +21,7 @@ class PublicacionsCompartides extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: 'Nuevas publicaciones científicas',
+            subject: 'Noves publicacions científiques',
         );
     }
 

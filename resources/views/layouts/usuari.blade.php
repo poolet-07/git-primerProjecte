@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="ca">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,15 +14,15 @@
             <span class="app-brand__mark">LAL</span>
             <span class="app-brand__text">
                 <span class="app-brand__name">LAL-D</span>
-                <span class="app-brand__sub">Intranet · {{ $rolUsuari === 'familia' ? 'Familias' : 'Médicos' }}</span>
+                <span class="app-brand__sub">Intranet · {{ $rolUsuari === 'familia' ? 'Famílies' : 'Metges' }}</span>
             </span>
         </a>
 
         <div class="app-session">
-            <span>Sesión iniciada como <strong>{{ auth('usuari')->user()->nom }}</strong></span>
+            <span>Sessió iniciada com a <strong>{{ auth('usuari')->user()->nom }}</strong></span>
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="btn btn--secondary">Cerrar sesión</button>
+                <button type="submit" class="btn btn--secondary">Tancar sessió</button>
             </form>
         </div>
     </header>
@@ -32,20 +32,20 @@
             <ul class="app-nav__list">
                 @if ($rolUsuari === 'familia')
                     <li>
-                        <a href="{{ route('familia.menu') }}" class="app-nav__link" @if (request()->routeIs('familia.menu')) aria-current="page" @endif>Inicio</a>
+                        <a href="{{ route('familia.menu') }}" class="app-nav__link" @if (request()->routeIs('familia.menu')) aria-current="page" @endif>Inici</a>
                     </li>
                     <li>
-                        <a href="{{ route('familia.solicituds.index') }}" class="app-nav__link" @if (request()->routeIs('familia.solicituds.*')) aria-current="page" @endif>Mis solicitudes</a>
+                        <a href="{{ route('familia.solicituds.index') }}" class="app-nav__link" @if (request()->routeIs('familia.solicituds.*')) aria-current="page" @endif>Les meves sol·licituds</a>
                     </li>
                 @elseif ($rolUsuari === 'metge')
                     <li>
-                        <a href="{{ route('metge.menu') }}" class="app-nav__link" @if (request()->routeIs('metge.menu')) aria-current="page" @endif>Inicio</a>
+                        <a href="{{ route('metge.menu') }}" class="app-nav__link" @if (request()->routeIs('metge.menu')) aria-current="page" @endif>Inici</a>
                     </li>
                     <li>
-                        <a href="{{ route('metge.publicacions.index') }}" class="app-nav__link" @if (request()->routeIs('metge.publicacions.*')) aria-current="page" @endif>Publicaciones</a>
+                        <a href="{{ route('metge.publicacions.index') }}" class="app-nav__link" @if (request()->routeIs('metge.publicacions.*')) aria-current="page" @endif>Publicacions</a>
                     </li>
                     <li>
-                        <a href="{{ route('metge.presentacions.index') }}" class="app-nav__link" @if (request()->routeIs('metge.presentacions.*')) aria-current="page" @endif>Presentaciones</a>
+                        <a href="{{ route('metge.presentacions.index') }}" class="app-nav__link" @if (request()->routeIs('metge.presentacions.*')) aria-current="page" @endif>Presentacions</a>
                     </li>
                 @endif
             </ul>

@@ -1,25 +1,25 @@
 @extends('layouts.admin')
 
-@section('title', 'Listado de médicos')
+@section('title', 'Llistat de metges')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Listado de médicos</h1>
+            <h1 class="page-title">Llistat de metges</h1>
         </div>
-        <a href="{{ route('admin.metges.create') }}" class="btn btn--primary">Alta de médicos</a>
+        <a href="{{ route('admin.metges.create') }}" class="btn btn--primary">Alta de metges</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Nombre</th>
-                    <th>Correo</th>
+                    <th>Nom</th>
+                    <th>Correu</th>
                     <th>Hospital</th>
-                    <th>Comité de Expertos</th>
-                    <th>Activo</th>
-                    <th>Acciones</th>
+                    <th>Comitè d'Experts</th>
+                    <th>Actiu</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody>
@@ -37,9 +37,9 @@
                     </td>
                     <td>
                         @if ($metge->usuari->actiu)
-                            <span class="badge badge--actiu">Activo</span>
+                            <span class="badge badge--actiu">Actiu</span>
                         @else
-                            <span class="badge badge--inactiu">Inactivo</span>
+                            <span class="badge badge--inactiu">Inactiu</span>
                         @endif
                     </td>
                     <td class="table__actions">
@@ -54,7 +54,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="table__empty">Todavía no hay ningún médico.</td>
+                    <td colspan="6" class="table__empty">Encara no hi ha cap metge.</td>
                 </tr>
             @endforelse
             </tbody>

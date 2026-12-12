@@ -1,23 +1,23 @@
 @extends('layouts.usuari')
 
-@section('title', 'Mis solicitudes')
+@section('title', 'Les meves sol·licituds')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Mis solicitudes</h1>
+            <h1 class="page-title">Les meves sol·licituds</h1>
         </div>
-        <a href="{{ route('familia.solicituds.create') }}" class="btn btn--primary">Nueva solicitud</a>
+        <a href="{{ route('familia.solicituds.create') }}" class="btn btn--primary">Nova sol·licitud</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Servicio</th>
-                    <th>Estado</th>
-                    <th>Fecha</th>
-                    <th>Comentario</th>
+                    <th>Servei</th>
+                    <th>Estat</th>
+                    <th>Data</th>
+                    <th>Comentari</th>
                 </tr>
             </thead>
             <tbody>
@@ -27,9 +27,9 @@
                         <td>
                             <span class="badge badge--{{ $solicitud->estat }}">
                                 @switch($solicitud->estat)
-                                    @case('pendent') Pendiente @break
-                                    @case('tramitada') Tramitada al profesional @break
-                                    @case('tancada') Cerrada @break
+                                    @case('pendent') Pendent @break
+                                    @case('tramitada') Tramitada al professional @break
+                                    @case('tancada') Tancada @break
                                 @endswitch
                             </span>
                         </td>
@@ -38,7 +38,7 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="4" class="table__empty">Todavía no has hecho ninguna solicitud.</td>
+                        <td colspan="4" class="table__empty">Encara no has fet cap sol·licitud.</td>
                     </tr>
                 @endforelse
             </tbody>

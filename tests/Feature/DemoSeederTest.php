@@ -82,18 +82,54 @@ class DemoSeederTest extends TestCase
         $this->assertSame(2026, $publicacions->max('any'));
     }
 
-    public function test_el_seeder_crea_tres_presentaciones_con_un_documento_cada_una(): void
+    public function test_los_autores_de_las_publicaciones_no_llevan_tratamientos_ni_sufijos(): void
+    {
+        $this->ejecutar();
+
+        $marcadores = ['Sr.', 'Sra.', 'Srta.', 'Dña', 'Dr.', 'Dra.', 'Lic.', 'Ing.', 'Hijo', 'Segundo', 'Tercero'];
+
+        Publicacio::all()->each(function (Publicacio $publicacio) use ($marcadores) {
+            foreach ($marcadores as $marcador) {
+                $this->assertStringNotContainsString($marcador, $publicacio->autor);
+            }
+
+            // Nombre y al menos un apellido.
+            $this->assertGreaterThanOrEqual(2, count(explode(' ', $publicacio->autor)));
+        });
+    }
+
+    public function test_los_comentarios_de_las_solicitudes_son_coherentes_con_su_servicio(): void
+    {
+        $this->ejecutar();
+
+        $metodo = new \ReflectionMethod(DemoSeeder::class, 'comentarisPerServei');
+
+        Solicitud::with('servei')->whereNotNull('observacions')->get()->each(function (Solicitud $solicitud) use ($metodo) {
+            $comentarisValids = $metodo->invoke(new DemoSeeder, $solicitud->servei->tipus);
+
+            $this->assertContains($solicitud->observacions, $comentarisValids);
+        });
+    }
+
+    public function test_el_seeder_crea_tres_presentaciones_con_al_menos_dos_con_los_tres_tipos_de_documento(): void
     {
         $this->ejecutar();
 
         $presentacions = Presentacio::with('documents_pre')->get();
 
         $this->assertCount(3, $presentacions);
-        $this->assertTrue($presentacions->every(fn (Presentacio $p) => $p->documents_pre->count() === 1));
+
+        $conTresTipos = $presentacions->filter(
+            fn (Presentacio $p) => $p->documents_pre->pluck('tipus')->sort()->values()->all()
+                === ['acta', 'ordre_del_dia', 'presentacio']
+        );
+
+        $this->assertGreaterThanOrEqual(2, $conTresTipos->count());
 
         $presentacions->each(function (Presentacio $presentacio) {
-            $documento = $presentacio->documents_pre->first();
-            Storage::disk('local')->assertExists($documento->ruta);
+            $presentacio->documents_pre->each(function ($document) {
+                Storage::disk('local')->assertExists($document->ruta);
+            });
         });
     }
 
@@ -107,7 +143,7 @@ class DemoSeederTest extends TestCase
         $this->assertSame(40, Solicitud::count());
         $this->assertSame(8, Publicacio::count());
         $this->assertSame(3, Presentacio::count());
-        $this->assertSame(3, DocumentPre::count());
+        $this->assertSame(7, DocumentPre::count());
         $this->assertGreaterThanOrEqual(12, Pacient::count());
     }
 }

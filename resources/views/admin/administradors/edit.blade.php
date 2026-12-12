@@ -6,7 +6,7 @@
     <div class="page-head">
         <div>
             <h1 class="page-title">Editar administrador</h1>
-            <p class="page-subtitle">Usuario: {{ $admin->user }}</p>
+            <p class="page-subtitle">Usuari: {{ $admin->user }}</p>
         </div>
     </div>
 
@@ -15,7 +15,7 @@
         @method('PUT')
 
         <div class="field">
-            <label for="pwd">Nueva password:</label>
+            <label for="pwd">Contrasenya nova:</label>
             <input id="pwd" type="password" name="pwd" required maxlength="255">
             @error('pwd')
                 <p class="field-error">{{ $message }}</p>
@@ -24,8 +24,8 @@
 
         <div class="form-actions">
             <button type="submit" class="btn btn--primary">Enviar</button>
-            <a href="{{ route('admin.administradors.show', $admin) }}" class="btn btn--secondary">Volver al detalle</a>
-            <a href="{{ route('admin.administradors.index') }}" class="btn btn--secondary">Listado</a>
+            <a href="{{ route('admin.administradors.show', $admin) }}" class="btn btn--secondary">Tornar al detall</a>
+            <a href="{{ route('admin.administradors.index') }}" class="btn btn--secondary">Llistat</a>
         </div>
     </form>
 @endsection

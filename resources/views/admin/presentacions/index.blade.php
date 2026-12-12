@@ -1,25 +1,25 @@
 @extends('layouts.admin')
 
-@section('title', 'Listado de presentaciones')
+@section('title', 'Llistat de presentacions')
 
 @section('content')
     <div class="page-head">
         <div>
-            <h1 class="page-title">Listado de presentaciones</h1>
+            <h1 class="page-title">Llistat de presentacions</h1>
         </div>
-        <a href="{{ route('admin.presentacions.create') }}" class="btn btn--primary">Nueva presentación</a>
+        <a href="{{ route('admin.presentacions.create') }}" class="btn btn--primary">Nova presentació</a>
     </div>
 
     <div class="table-wrap">
         <table class="table">
             <thead>
                 <tr>
-                    <th>Título</th>
-                    <th>Ponente</th>
-                    <th>Fecha</th>
-                    <th>Documentos</th>
+                    <th>Títol</th>
+                    <th>Ponent</th>
+                    <th>Data</th>
+                    <th>Documents</th>
                     <th>Fotos</th>
-                    <th>Acciones</th>
+                    <th>Accions</th>
                 </tr>
             </thead>
             <tbody>
@@ -31,9 +31,9 @@
                     <td>{{ $presentacio->documents_pre_count }}</td>
                     <td>{{ $presentacio->fotos_pre_count }}</td>
                     <td class="table__actions">
-                        <a href="{{ route('admin.presentacions.show', $presentacio) }}" class="btn btn--sm btn--secondary">Ver</a>
+                        <a href="{{ route('admin.presentacions.show', $presentacio) }}" class="btn btn--sm btn--secondary">Veure</a>
                         <a href="{{ route('admin.presentacions.edit', $presentacio) }}" class="btn btn--sm btn--secondary">Editar</a>
-                        <form action="{{ route('admin.presentacions.destroy', $presentacio) }}" method="POST" onsubmit="return confirm(@js('¿Seguro que deseas eliminar esta presentación y todos sus archivos?'))">
+                        <form action="{{ route('admin.presentacions.destroy', $presentacio) }}" method="POST" onsubmit="return confirm(@js('Segur que vols eliminar aquesta presentació i tots els seus fitxers?'))">
                             @csrf
                             @method('DELETE')
                             <button type="submit" class="btn btn--sm btn--danger">Eliminar</button>
@@ -42,7 +42,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="6" class="table__empty">Todavía no hay ninguna presentación.</td>
+                    <td colspan="6" class="table__empty">Encara no hi ha cap presentació.</td>
                 </tr>
             @endforelse
             </tbody>

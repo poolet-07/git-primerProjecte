@@ -69,7 +69,7 @@ function iniciarGraficoSolicitudsPerServei(datos) {
             data: {
                 labels: serveis,
                 datasets: [{
-                    label: 'Solicitudes',
+                    label: 'Sol·licituds',
                     data: valores,
                     backgroundColor: '#0F6E74',
                 }],
@@ -94,7 +94,7 @@ function iniciarGraficoSolicitudsPerMes(datos) {
             data: {
                 labels: mesos,
                 datasets: [{
-                    label: 'Solicitudes',
+                    label: 'Sol·licituds',
                     data: valores,
                     borderColor: '#0F6E74',
                     backgroundColor: 'rgba(15, 110, 116, 0.15)',
@@ -121,7 +121,7 @@ function iniciarGraficoConsentiments(datos) {
             data: {
                 labels: etiquetes,
                 datasets: [{
-                    label: 'Familias con el consentimiento dado',
+                    label: 'Famílies amb el consentiment donat',
                     data: valores,
                     backgroundColor: '#0F6E74',
                 }],

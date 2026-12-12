@@ -33,7 +33,7 @@ class SolicitudController extends Controller
 
         $solicitud->update($validated);
 
-        return redirect()->route('admin.solicituds.index')->with('status', 'Solicitud actualizada correctamente.');
+        return redirect()->route('admin.solicituds.index')->with('status', 'Sol·licitud actualitzada correctament.');
     }
 
     /**
@@ -74,7 +74,7 @@ class SolicitudController extends Controller
             'estat' => 'pendent',
         ]);
 
-        return redirect()->route('familia.solicituds.index')->with('status', 'Solicitud enviada correctamente.');
+        return redirect()->route('familia.solicituds.index')->with('status', 'Sol·licitud enviada correctament.');
     }
 
     private function serveis(): Collection
