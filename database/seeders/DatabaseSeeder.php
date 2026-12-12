@@ -15,6 +15,8 @@ class DatabaseSeeder extends Seeder
             AdminSeeder::class,
             ServeiSeeder::class,
             UsuarisProvaSeeder::class,
+            TrobadesProvaSeeder::class,
+            DemoSeeder::class,
         ]);
     }
 }
