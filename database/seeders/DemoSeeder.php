@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class DemoSeeder extends Seeder
 {
@@ -153,7 +154,7 @@ class DemoSeeder extends Seeder
                     'fam_id' => $faker->randomElement($families)->user_id,
                     'servei_id' => $faker->randomElement($serveis)->servei_id,
                     'estat' => $faker->randomElement($this->estatsPonderats($mesosAtras)),
-                    'observacions' => $faker->boolean(70) ? $faker->sentence() : null,
+                    'observacions' => $faker->boolean(70) ? $faker->randomElement($this->comentarisSolicitud()) : null,
                 ])->forceFill([
                     'created_at' => $this->dataDinsDelMes($faker, $mesosAtras),
                 ])->save();
@@ -188,28 +189,51 @@ class DemoSeeder extends Seeder
 
     private function crearPublicacions(Generator $faker): void
     {
-        $revistes = [
-            2019 => 'The Lancet',
-            2020 => 'JAMA',
-            2021 => 'New England Journal of Medicine',
-            2022 => 'Nature Medicine',
-            2023 => 'BMJ',
-            2024 => 'Pediatrics',
-            2025 => 'European Journal of Human Genetics',
-            2026 => 'Orphanet Journal of Rare Diseases',
+        $publicacions = [
+            2019 => ['revista' => 'The Lancet', 'titol' => 'Caracterización clínica de la deficiencia de lipasa ácida lisosomal en población pediátrica'],
+            2020 => ['revista' => 'JAMA', 'titol' => 'Cribado neonatal para la detección precoz de la enfermedad de Wolman'],
+            2021 => ['revista' => 'New England Journal of Medicine', 'titol' => 'Avances en el tratamiento enzimático sustitutivo de la LAL-D'],
+            2022 => ['revista' => 'Nature Medicine', 'titol' => 'Manifestaciones hepáticas en pacientes con deficiencia de lipasa ácida lisosomal: serie de casos'],
+            2023 => ['revista' => 'BMJ', 'titol' => 'Biomarcadores lipídicos para el diagnóstico diferencial de enfermedades metabólicas raras'],
+            2024 => ['revista' => 'Pediatrics', 'titol' => 'Seguimiento a cinco años de pacientes pediátricos con LAL-D tratados con sebelipasa alfa'],
+            2025 => ['revista' => 'European Journal of Human Genetics', 'titol' => 'Impacto de la terapia enzimática sustitutiva en la progresión de la fibrosis hepática'],
+            2026 => ['revista' => 'Orphanet Journal of Rare Diseases', 'titol' => 'Revisión sistemática de las enfermedades raras del metabolismo lipídico en España'],
         ];
 
-        DB::transaction(function () use ($faker, $revistes) {
-            foreach ($revistes as $any => $revista) {
+        DB::transaction(function () use ($faker, $publicacions) {
+            foreach ($publicacions as $any => $dades) {
                 Publicacio::create([
                     'any' => $any,
                     'autor' => $faker->name(),
-                    'titol' => ucfirst($faker->sentence(6)),
-                    'url' => 'https://example.com/publicacions/'.$any.'-'.$faker->slug(3),
-                    'revista' => $revista,
+                    'titol' => $dades['titol'],
+                    'url' => 'https://example.com/publicacions/'.$any.'-'.Str::slug($dades['titol']),
+                    'revista' => $dades['revista'],
                 ]);
             }
         });
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    private function comentarisSolicitud(): array
+    {
+        return [
+            'Querríamos información sobre ayudas para los desplazamientos a las revisiones médicas.',
+            'Necesitamos apoyo psicológico para toda la familia, la situación nos está superando un poco.',
+            '¿Podrían orientarnos sobre la dieta recomendada para nuestro hijo?',
+            'Nos gustaría hablar con un profesional sobre cómo explicarle la enfermedad a su hermano pequeño.',
+            'Solicitamos una cita con el Comité de Expertos lo antes posible, por favor.',
+            'Agradeceríamos información sobre asociaciones de apoyo en nuestra zona.',
+            'Estamos preocupados por los últimos resultados analíticos, ¿podrían revisarlos?',
+            'Nos gustaría asistir a la próxima trobada pero necesitamos más información sobre horarios.',
+            '¿Hay alguna ayuda económica disponible para el tratamiento?',
+            'Querríamos una segunda opinión médica sobre el tratamiento actual.',
+            'Nuestra hija empieza el colegio este curso y nos preocupa cómo gestionar su alimentación allí.',
+            'Nos gustaría recibir apoyo para tramitar el certificado de discapacidad.',
+            'Llevamos meses esperando cita con el especialista, ¿pueden ayudarnos a agilizarlo?',
+            'Gracias por la atención recibida hasta ahora, solo queríamos haceros una consulta rápida.',
+        ];
     }
 
     private function crearPresentacions(Generator $faker): void
