@@ -32,7 +32,8 @@ Route::middleware('auth:admin')->prefix('admin')->name('admin.')->group(function
         return view('menu');
     })->name('menu');
 
-    Route::resource('pacients', PacientController::class);
+    Route::resource('pacients', PacientController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
     Route::resource('administradors', AdministradorController::class);
 
     Route::resource('metges', MetgeController::class)->only(['index', 'create', 'store', 'edit', 'update']);
@@ -81,6 +82,10 @@ Route::middleware(['auth:usuari', 'rol:metge'])->group(function () {
 });
 
 Route::middleware(['auth:usuari', 'rol:familia'])->group(function () {
+    Route::get('/familia', function () {
+        return view('familiaMenu', ['usuari' => Auth::guard('usuari')->user()]);
+    })->name('familia.menu');
+
     Route::get('/familia', function () {
         return view('familiaMenu', ['usuari' => Auth::guard('usuari')->user()]);
     })->name('familia.menu');
